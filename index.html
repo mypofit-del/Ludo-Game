@@ -2282,7 +2282,11 @@ async function finishAndReturnLobby(codeToClear, autoRematch = false) {
   cleanupRoomListeners();
   document.getElementById("gameApp").style.display = "none";
   document.getElementById("startScreen").style.display = "flex";
-  state.roomCode = ""; state.roomData = null; updateLobbyUI();
+  state.roomCode = "";
+  state.roomData = null;
+  state.rewardCreditedForRoom = "";
+  state.winnerHandledForRoom = "";
+  updateLobbyUI();
   if (autoRematch) createMultiplayerRoom();
 }
 
@@ -2413,6 +2417,48 @@ function bindEvents() {
   window.addEventListener("pagehide", () => SoundFX.stopAllMusic());
 }
 
+
+  // ================= MY PROFIT APP / WEBVIEW BALANCE SYNC BRIDGE =================
+  function applySyncedWallet(rawBalance, rawUid, rawName) {
+    const parsedBal = Number(rawBalance);
+    if (!Number.isNaN(parsedBal) && parsedBal >= 0) {
+      state.wallet = parsedBal;
+      saveWalletLocal();
+    }
+    if (rawUid && String(rawUid).trim() && String(rawUid).trim() !== state.userUid) {
+      state.userUid = String(rawUid).trim();
+      try { localStorage.setItem(STORAGE_KEYS.UID, state.userUid); } catch (_) {}
+      syncFirebaseConfigAndConnection();
+    }
+    if (rawName && String(rawName).trim()) {
+      state.username = String(rawName).trim();
+      const nameInput = document.getElementById("usernameInput");
+      if (nameInput) nameInput.value = state.username;
+      try { localStorage.setItem(STORAGE_KEYS.NAME, state.username); } catch (_) {}
+    }
+    updateLobbyUI();
+  }
+
+  // Global helper so Android WebView / Sketchware evaluateJavascript can call it directly
+  window.syncMyProfitWallet = function(balance, uid = "", name = "") {
+    applySyncedWallet(balance, uid, name);
+  };
+
+  // postMessage listener for iframe / WebView parent app
+  window.addEventListener("message", (event) => {
+    const data = event.data;
+    if (!data || typeof data !== "object") return;
+    if (
+      data.type === "MY_PROFIT_SYNC_WALLET" ||
+      data.type === "MY_PROFIT_BALANCE" ||
+      data.type === "UPDATE_BALANCE"
+    ) {
+      const bal = data.balance ?? data.wallet ?? data.amount;
+      applySyncedWallet(bal, data.uid || "", data.name || "");
+      showToast("💰 মাই প্রফিট ব্যালেন্স সিঙ্ক হয়েছে");
+    }
+  });
+
 (function init() {
   state.userUid = getOrCreateUid();
   try {
@@ -2426,8 +2472,29 @@ function bindEvents() {
   } catch (_) {}
 
   document.getElementById("usernameInput").value = state.username === "খেলোয়াড়" ? "" : state.username;
+  try {
+    const qp = new URLSearchParams(window.location.search);
+    const qUid = qp.get("uid");
+    const qBal = qp.get("balance") ?? qp.get("wallet");
+    const qName = qp.get("name");
+    if (qUid && qUid.trim()) {
+      state.userUid = qUid.trim();
+      localStorage.setItem(STORAGE_KEYS.UID, state.userUid);
+    }
+    if (qName && qName.trim()) {
+      state.username = qName.trim();
+      localStorage.setItem(STORAGE_KEYS.NAME, state.username);
+      document.getElementById("usernameInput").value = state.username;
+    }
+    if (qBal !== null && !Number.isNaN(Number(qBal)) && Number(qBal) >= 0) {
+      state.wallet = Number(qBal);
+      localStorage.setItem(STORAGE_KEYS.WALLET, String(state.wallet));
+    }
+  } catch (_) {}
+
   syncFirebaseConfigAndConnection();
   updateLobbyUI();
+  postToMyProfit({ type: "MY_PROFIT_REQUEST_BALANCE", uid: state.userUid });
   bindEvents();
 
   // Auto-reconnect if player accidentally refreshed or lost network during a match
