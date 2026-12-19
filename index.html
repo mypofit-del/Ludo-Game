@@ -1,0 +1,2451 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#091536">
+<title>REAL LUDO • My Profit Royal 3D Lite (Optimized)</title>
+
+<style>
+:root{
+  --red:#ef233c;
+  --red-dark:#9b0f22;
+  --red-light:#ff8fa3;
+
+  --green:#10b981;
+  --green-dark:#047857;
+  --green-light:#6ee7b7;
+
+  --yellow:#facc15;
+  --yellow-dark:#a16207;
+  --yellow-light:#fef08a;
+
+  --blue:#0284c7;
+  --blue-dark:#075985;
+  --blue-light:#7dd3fc;
+
+  --bg-1:#142d6e;
+  --bg-2:#091435;
+  --bg-3:#040817;
+  --glass:#08122cf2;
+  --glass-border:#ffffff24;
+  --grid:#94a3b8;
+  --text:#f8fafc;
+  --muted:#a5b4fc;
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  height:100dvh;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:radial-gradient(circle at 50% 35%,var(--bg-1) 0%,var(--bg-2) 60%,var(--bg-3) 100%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Hind Siliguri",sans-serif;
+  touch-action:manipulation;
+}
+
+/* Lightweight theme variations (Admin/Player controlled) */
+body.theme-emerald{
+  --bg-1:#065f46;
+  --bg-2:#022c22;
+  --bg-3:#011612;
+}
+body.theme-royal{
+  --bg-1:#4c1d95;
+  --bg-2:#1e1b4b;
+  --bg-3:#09061a;
+}
+
+button,input,select{ font-family:inherit; }
+button{ cursor:pointer; touch-action:manipulation; }
+
+/* ================= UNIVERSAL SCREEN ADAPTER ================= */
+.app{
+  position:relative;
+  width:100%;
+  height:100dvh;
+  max-width:600px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:calc(clamp(4px,1svh,8px) + env(safe-area-inset-top)) clamp(6px,2vw,12px) calc(clamp(4px,1svh,9px) + env(safe-area-inset-bottom));
+  gap:clamp(4px,0.8svh,7px);
+  z-index:2;
+}
+
+/* ================= TOP APP BAR (NO HEAVY BLUR) ================= */
+.topBar{
+  min-height:clamp(36px,5.2svh,44px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:4px clamp(6px,1.6vw,10px);
+  border-radius:12px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  box-shadow:0 4px 12px #0008;
+  z-index:30;
+  flex-shrink:0;
+}
+
+.brand{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+}
+
+.appIconBadge{
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  background:linear-gradient(135deg,#fbbf24,#d97706);
+  color:#081020;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:12px;
+  font-weight:900;
+}
+
+.logo{
+  font-size:clamp(10.5px,2.7vw,13.5px);
+  font-weight:900;
+  letter-spacing:.2px;
+  white-space:nowrap;
+}
+.logo span{ color:#fbbf24; }
+
+.roomStakePill{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  padding:3px 9px;
+  border-radius:999px;
+  background:#0f214a;
+  border:1px solid #fde04744;
+  font-size:clamp(9px,2.2vw,10.5px);
+  font-weight:800;
+  cursor:pointer;
+  min-width:0;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.roomStakePill b{ color:#fde047; }
+
+.topActions{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  flex-shrink:0;
+}
+
+.connPill{
+  font-size:9px;
+  font-weight:900;
+  padding:3px 7px;
+  border-radius:999px;
+  background:#064e3b;
+  color:#6ee7b7;
+  border:1px solid #10b98166;
+}
+.connPill.offline{
+  background:#4c0519;
+  color:#fda4af;
+  border-color:#f43f5e88;
+}
+
+.gearBtn,.toolBtn{
+  width:29px;
+  height:29px;
+  border-radius:8px;
+  border:1px solid #fde04755;
+  background:#112247;
+  color:#fde047;
+  font-size:13px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.toolBtn{
+  border-color:#ffffff24;
+  color:#fff;
+  font-size:12px;
+}
+
+/* ================= BOARD STAGE (LIGHTWEIGHT BORDER, 60FPS SAFE) ================= */
+.boardStage{
+  flex:1;
+  min-height:0;
+  width:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.boardBoundaryWrap{
+  position:relative;
+  width:min(100%,calc(100dvh - clamp(148px,24.5svh,196px)));
+  max-width:490px;
+  aspect-ratio:1/1;
+  padding:3px;
+  border-radius:18px;
+  background:linear-gradient(135deg,#fde047,#38bdf8,#10b981,#f59e0b);
+  box-shadow:0 10px 28px #000c;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.boardFrame{
+  position:relative;
+  width:100%;
+  height:100%;
+  padding:4px;
+  border-radius:15px;
+  background:#091536;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.boardFrame.shakeBoard{
+  animation:boardShake .26s ease-out both;
+}
+
+@keyframes boardShake{
+  0%,100%{ transform:translate3d(0,0,0); }
+  25%{ transform:translate3d(-3px,1px,0); }
+  50%{ transform:translate3d(3px,-1px,0); }
+  75%{ transform:translate3d(-2px,1px,0); }
+}
+
+.board{
+  position:relative;
+  width:100%;
+  height:100%;
+  background:#f8fafc;
+  border-radius:11px;
+  overflow:hidden;
+  display:grid;
+  grid-template-columns:repeat(15,1fr);
+  grid-template-rows:repeat(15,1fr);
+}
+
+.cell{
+  position:relative;
+  border:0.5px solid var(--grid);
+  background:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.starCell{ background:#eef2f6; }
+.starSvg{ width:66%; height:66%; }
+
+.startCell.red{ background:var(--red); }
+.startCell.green{ background:var(--green); }
+.startCell.yellow{ background:var(--yellow); }
+.startCell.blue{ background:var(--blue); }
+.startCell .starSvg{ fill:#fff; stroke:#0003; }
+
+.lane.red{ background:linear-gradient(145deg,var(--red-light),var(--red)); }
+.lane.green{ background:linear-gradient(145deg,var(--green-light),var(--green)); }
+.lane.yellow{ background:linear-gradient(145deg,var(--yellow-light),var(--yellow)); }
+.lane.blue{ background:linear-gradient(145deg,var(--blue-light),var(--blue)); }
+
+.entryArrow{
+  font-size:clamp(7px,1.8vw,12px);
+  font-weight:900;
+  color:#fff;
+  line-height:1;
+}
+
+/* ================= HOMES ================= */
+.home{
+  position:absolute;
+  width:40%;
+  height:40%;
+  padding:6%;
+  z-index:4;
+}
+.home.red{ left:0; top:0; background:linear-gradient(145deg,var(--red),var(--red-dark)); }
+.home.green{ right:0; top:0; background:linear-gradient(145deg,var(--green),var(--green-dark)); }
+.home.blue{ left:0; bottom:0; background:linear-gradient(145deg,var(--blue),var(--blue-dark)); }
+.home.yellow{ right:0; bottom:0; background:linear-gradient(145deg,var(--yellow),var(--yellow-dark)); }
+
+.home.activeHome{
+  box-shadow:inset 0 0 0 3px #fde047;
+}
+
+.homeInner{
+  width:100%;
+  height:100%;
+  background:#ffffff;
+  border-radius:11px;
+  padding:13%;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  grid-template-rows:1fr 1fr;
+  gap:14%;
+}
+
+.base{
+  border-radius:50%;
+  position:relative;
+  box-shadow:inset 0 3px 6px #0006;
+}
+.base.red{ background:radial-gradient(circle at 35% 30%,var(--red-light),var(--red-dark)); }
+.base.green{ background:radial-gradient(circle at 35% 30%,var(--green-light),var(--green-dark)); }
+.base.yellow{ background:radial-gradient(circle at 35% 30%,var(--yellow-light),var(--yellow-dark)); }
+.base.blue{ background:radial-gradient(circle at 35% 30%,var(--blue-light),var(--blue-dark)); }
+
+/* ================= CENTER FINISH ================= */
+.center{
+  position:absolute;
+  left:40%;
+  top:40%;
+  width:20%;
+  height:20%;
+  z-index:3;
+  background:conic-gradient(
+    from -45deg,
+    var(--green) 0deg 90deg,
+    var(--yellow) 90deg 180deg,
+    var(--blue) 180deg 270deg,
+    var(--red) 270deg 360deg
+  );
+}
+.center:after{
+  content:"👑";
+  position:absolute;
+  left:50%;
+  top:50%;
+  transform:translate(-50%,-50%);
+  width:44%;
+  height:44%;
+  border-radius:50%;
+  background:#ffffff;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:clamp(8px,2.5vw,16px);
+  box-shadow:0 2px 6px #0006;
+}
+
+/* ================= PREVIEW & GPU 3D TOKENS ================= */
+.previewLayer{
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  z-index:16;
+}
+
+.destMarker{
+  position:absolute;
+  width:4.4%;
+  height:4.4%;
+  border-radius:50%;
+  transform:translate3d(-50%,-50%,0);
+  border:2px solid #ffffff;
+  background:var(--dest-color,#38bdf8);
+  animation:destPulse .65s ease-in-out infinite alternate;
+}
+.destMarker.cutThreat{
+  background:#ff1744;
+  border-color:#fde047;
+}
+
+@keyframes destPulse{
+  0%{ transform:translate3d(-50%,-50%,0) scale(.86); opacity:.8; }
+  100%{ transform:translate3d(-50%,-50%,0) scale(1.14); opacity:1; }
+}
+
+.token{
+  position:absolute;
+  width:6.3%;
+  height:7.9%;
+  z-index:22;
+  transform:translate3d(-50%,-92%,0);
+  transform-origin:50% 92%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:left .06s ease-out,top .06s ease-out,transform .07s ease;
+}
+.token.stacked{ width:4.9%; height:6.1%; }
+.token svg{ width:100%; height:100%; display:block; overflow:visible; }
+.token.dimmed{ opacity:.4; }
+.token.movable{ z-index:38; animation:pinBounce .45s ease-in-out infinite alternate; cursor:pointer; }
+.token.hop{ transform:translate3d(-50%,-124%,0) scale(1.2) !important; z-index:48; }
+.token.retreatHop{ transform:translate3d(-50%,-114%,0) scale(1.12) rotate(-12deg) !important; z-index:52; }
+
+@keyframes pinBounce{
+  0%{ transform:translate3d(-50%,-92%,0) scale(1.04); }
+  100%{ transform:translate3d(-50%,-106%,0) scale(1.18); }
+}
+
+/* ================= EFFECTS (MOBILE SAFE) ================= */
+.fxLayer{ position:absolute; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
+.particle{ position:absolute; width:7px; height:7px; border-radius:50%; transform:translate(-50%,-50%); animation:burst .4s ease-out forwards; }
+
+@keyframes burst{
+  0%{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+  100%{ opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2); }
+}
+
+.confettiLayer{ position:fixed; inset:0; pointer-events:none; z-index:360; overflow:hidden; }
+.confettiPiece{ position:absolute; top:-16px; border-radius:2px; animation:confettiFall var(--dur,2.8s) linear forwards; }
+
+@keyframes confettiFall{
+  0%{ transform:translate3d(0,-10px,0) rotate(0deg); opacity:1; }
+  100%{ transform:translate3d(var(--drift,30px),102vh,0) rotate(var(--rot,360deg)); opacity:0; }
+}
+
+/* ================= BOTTOM DICE DOCK ================= */
+.bottomDockArea{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  z-index:25;
+  flex-shrink:0;
+}
+
+.videoDiceDock{
+  position:relative;
+  display:grid;
+  grid-template-columns:1fr auto 1fr;
+  align-items:center;
+  gap:6px;
+  padding:6px 8px;
+  border-radius:14px;
+  background:linear-gradient(180deg,#122963,#071333);
+  border:1.5px solid #fbbf2466;
+  box-shadow:0 6px 16px #000a;
+}
+
+.dockPlayerSide{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  padding:4px 6px;
+  border-radius:10px;
+  background:#ffffff0c;
+  border:1.5px solid #ffffff1a;
+}
+.dockPlayerSide.rightSide{ flex-direction:row-reverse; text-align:right; }
+.dockPlayerSide.activeSide{
+  border-color:var(--side-color,#fde047);
+  background:#ffffff1a;
+}
+
+.dockSeatPin{ width:18px; height:22px; flex-shrink:0; }
+.dockSeatPin svg{ width:100%; height:100%; }
+
+.dockPlayerInfo{ min-width:0; flex:1; }
+.dockPlayerName{
+  font-size:clamp(9.5px,2.4vw,11.5px);
+  font-weight:900;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+  color:#f8fafc;
+}
+.dockPlayerMeta{
+  font-size:clamp(8px,2vw,9.5px);
+  font-weight:800;
+  color:#fde047;
+  margin-top:1px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+/* ================= 3D DICE STAGE ================= */
+.centerDiceStage{
+  position:relative;
+  width:clamp(56px,13.5vw,70px);
+  height:clamp(56px,13.5vw,70px);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  cursor:pointer;
+}
+
+.diceCountdownRing{
+  position:absolute;
+  inset:0;
+  border-radius:16px;
+  background:conic-gradient(var(--ring-color,#fbbf24) var(--ring-deg,360deg), #ffffff1c var(--ring-deg,360deg));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor;
+  mask-composite:exclude;
+  padding:2.5px;
+  pointer-events:none;
+}
+
+.centerDiceInnerBox{
+  position:relative;
+  width:86%;
+  height:86%;
+  border-radius:14px;
+  background:radial-gradient(circle at 50% 35%,#1e3a8a,#050c20);
+  border:1.5px solid #ffffff38;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  perspective:520px;
+}
+
+.diceBoardShadow{
+  position:absolute;
+  bottom:5px;
+  width:60%;
+  height:8px;
+  border-radius:50%;
+  background:#0009;
+  pointer-events:none;
+}
+
+.centerDiceStage.canRollStage .centerDiceInnerBox{
+  border-color:#fde047;
+  box-shadow:0 0 12px #fde04799;
+}
+
+.cube3d{
+  position:relative;
+  width:clamp(30px,7.4vw,40px);
+  height:clamp(30px,7.4vw,40px);
+  transform-style:preserve-3d;
+}
+
+.cubeFace{
+  position:absolute;
+  inset:0;
+  border-radius:7px;
+  background:linear-gradient(145deg,#ffffff,#e2e8f0);
+  border:1.2px solid #cbd5e1;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  grid-template-rows:repeat(3,1fr);
+  padding:3px;
+  gap:1px;
+  backface-visibility:hidden;
+}
+
+.cubeFace.f1{ transform:rotateY(0deg) translateZ(16px); }
+.cubeFace.f6{ transform:rotateY(180deg) translateZ(16px); }
+.cubeFace.f2{ transform:rotateY(90deg) translateZ(16px); }
+.cubeFace.f5{ transform:rotateY(-90deg) translateZ(16px); }
+.cubeFace.f3{ transform:rotateX(90deg) translateZ(16px); }
+.cubeFace.f4{ transform:rotateX(-90deg) translateZ(16px); }
+
+@media (min-width:420px){
+  .cubeFace.f1{ transform:rotateY(0deg) translateZ(20px); }
+  .cubeFace.f6{ transform:rotateY(180deg) translateZ(20px); }
+  .cubeFace.f2{ transform:rotateY(90deg) translateZ(20px); }
+  .cubeFace.f5{ transform:rotateY(-90deg) translateZ(20px); }
+  .cubeFace.f3{ transform:rotateX(90deg) translateZ(20px); }
+  .cubeFace.f4{ transform:rotateX(-90deg) translateZ(20px); }
+}
+
+.cPip{
+  width:clamp(5px,1.25vw,6.6px);
+  height:clamp(5px,1.25vw,6.6px);
+  border-radius:50%;
+  align-self:center;
+  justify-self:center;
+  background:#1e293b;
+}
+.cPip.redDot{
+  background:#dc2626;
+  width:clamp(6px,1.45vw,7.8px);
+  height:clamp(6px,1.45vw,7.8px);
+}
+
+/* Status Bar (Emotes Only — Voice & Chat Removed) */
+.bottomStatusBar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:4px 8px;
+  border-radius:10px;
+  background:#070e20;
+  border:1px solid #ffffff1c;
+  font-size:clamp(9px,2.2vw,10.5px);
+}
+
+.historyTicker{
+  display:flex;
+  align-items:center;
+  gap:5px;
+  min-width:0;
+  overflow:hidden;
+  flex:1;
+}
+.historyDot{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:#38bdf8;
+  flex-shrink:0;
+}
+.historyText{
+  color:#e2e8f0;
+  font-weight:700;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+
+.quickActionStrip{
+  display:flex;
+  align-items:center;
+  gap:4px;
+  flex-shrink:0;
+}
+.emoteBtn{
+  width:24px;
+  height:24px;
+  border-radius:7px;
+  border:1px solid #ffffff20;
+  background:#ffffff0f;
+  font-size:12px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+}
+.emoteToast{
+  position:fixed;
+  right:12px;
+  bottom:calc(96px + env(safe-area-inset-bottom));
+  padding:6px 12px;
+  border-radius:999px;
+  background:#0f295a;
+  border:1.5px solid #fde04788;
+  color:#fff;
+  font-size:12px;
+  font-weight:800;
+  z-index:95;
+  pointer-events:none;
+  opacity:0;
+  transform:translateY(8px);
+  transition:opacity .18s ease,transform .18s ease;
+}
+.emoteToast.show{ opacity:1; transform:translateY(0); }
+
+/* ================= LOBBY SCREEN (FAST & CLEAN) ================= */
+.startScreen{
+  position:fixed;
+  inset:0;
+  width:100vw;
+  height:100dvh;
+  z-index:140;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
+  background:radial-gradient(circle at 50% 22%,var(--bg-1) 0%,var(--bg-2) 64%,var(--bg-3) 100%);
+  overflow-y:auto;
+}
+
+.royalLobbyWrapper{
+  width:100%;
+  max-width:440px;
+  margin:auto;
+  padding:2.5px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#fde047,#38bdf8,#10b981);
+  box-shadow:0 16px 40px #000c;
+}
+
+.startCard{
+  width:100%;
+  border-radius:20px;
+  padding:16px;
+  background:linear-gradient(160deg,#122248,#060b19);
+  text-align:center;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+
+.lobbyHeaderRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  flex-wrap:wrap;
+}
+
+.startTopBadge{
+  font-size:10px;
+  font-weight:900;
+  color:#fde047;
+  background:#eab30824;
+  border:1px solid #eab30855;
+  padding:4px 10px;
+  border-radius:999px;
+}
+
+.walletBadge{
+  font-size:10.5px;
+  font-weight:900;
+  color:#86efac;
+  background:#16a34a26;
+  border:1px solid #16a34a66;
+  padding:4px 10px;
+  border-radius:999px;
+}
+.walletBadge.low{
+  color:#fca5a5;
+  background:#dc262629;
+  border-color:#ef444477;
+}
+
+.walletStatusBar{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:8px 11px;
+  border-radius:12px;
+  background:#071229;
+  border:1px solid #38bdf83d;
+}
+.walletStatusBar.insufficient{ border-color:#ef444488; background:#2b0b13; }
+.walletStatusLeft{ text-align:left; min-width:0; flex:1; }
+.walletStatusLeft b{ display:block; font-size:12px; color:#86efac; }
+.walletStatusBar.insufficient .walletStatusLeft b{ color:#fca5a5; }
+.walletStatusLeft small{ color:#9fb0cc; font-size:10px; display:block; margin-top:2px; }
+
+.depositQuickBtn{
+  padding:6px 11px;
+  border-radius:9px;
+  border:0;
+  background:linear-gradient(135deg,#facc15,#ca8a04);
+  color:#081020;
+  font-size:11px;
+  font-weight:900;
+  flex-shrink:0;
+}
+
+.heroTitleLine{ display:flex; align-items:center; justify-content:center; gap:7px; }
+.startLogo{ font-size:22px; }
+.startCard h1{ font-size:20px; font-weight:900; }
+.startCard .sub{ font-size:11px; color:var(--muted); }
+
+.fieldGroup{ text-align:left; }
+.fieldLabel{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-size:11.5px;
+  font-weight:800;
+  color:#cbd5e1;
+  margin-bottom:5px;
+}
+.uidChip{
+  font-family:monospace;
+  font-size:10px;
+  font-weight:800;
+  color:#fde047;
+  background:#eab3081c;
+  border:1px solid #eab30844;
+  padding:2px 8px;
+  border-radius:999px;
+}
+
+.usernameInput,.roomCodeInput,.customBetInput,.themeSelect{
+  width:100%;
+  border:1.5px solid #ffffff24;
+  background:#060c1c;
+  color:#fff;
+  border-radius:11px;
+  padding:9px 12px;
+  font-size:13px;
+  font-weight:700;
+  outline:none;
+  user-select:text;
+  -webkit-user-select:text;
+}
+.roomCodeInput{
+  color:#fde047;
+  font-family:monospace;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+
+.betGrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:6px; }
+.betBtn,.pCountBtn{
+  padding:8px 4px;
+  border-radius:10px;
+  border:1.5px solid #ffffff1c;
+  background:#060c1c;
+  color:#e2e8f0;
+  font-size:11px;
+  font-weight:900;
+}
+.betBtn.active{ border-color:#fde047; color:#fde047; background:#eab30824; }
+.pCountBtn.active{ border-color:#38bdf8; color:#7dd3fc; background:#0284c730; }
+
+.customBetRow{
+  display:flex;
+  align-items:center;
+  gap:6px;
+  background:#060c1c;
+  border:1.5px solid #ffffff20;
+  border-radius:10px;
+  padding:0 10px;
+}
+.customBetRow.activeCustom{ border-color:#fde047; }
+.customBetInput{ border:0; background:transparent; padding:8px 2px; }
+.customBetPrefix{ color:#fde047; font-weight:900; }
+
+.playerCountRow{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
+
+.feeSummaryBanner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:8px 10px;
+  border-radius:10px;
+  background:#0a1936;
+  border:1px solid #fde04736;
+  font-size:10.5px;
+  font-weight:800;
+  color:#cbd5e1;
+}
+.feeSummaryBanner b{ color:#fde047; }
+.winHighlight{ color:#6ee7b7; }
+
+.roomActionBox{
+  background:#060c1d;
+  border:1px solid #38bdf844;
+  border-radius:13px;
+  padding:10px;
+}
+.roomJoinRow{
+  display:grid;
+  grid-template-columns:1fr auto;
+  gap:7px;
+  margin-top:8px;
+}
+
+.lobbyMiniRow{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:7px;
+}
+
+.primaryBtn,.joinRoomBtn,.ghostBtn{
+  min-height:40px;
+  border-radius:11px;
+  font-size:12px;
+  font-weight:900;
+  border:0;
+}
+.primaryBtn{
+  width:100%;
+  background:linear-gradient(135deg,#0ea5e9,#0369a1);
+  color:#fff;
+}
+.primaryBtn.goldBtn{
+  background:linear-gradient(135deg,#facc15,#d97706);
+  color:#081020;
+}
+.joinRoomBtn{
+  padding:0 14px;
+  background:linear-gradient(135deg,#0284c7,#0369a1);
+  color:#fff;
+}
+.ghostBtn{
+  background:#ffffff10;
+  border:1px solid #ffffff26;
+  color:#e2e8f0;
+  min-height:36px;
+  font-size:11px;
+  padding:0 10px;
+}
+.primaryBtn:disabled,.joinRoomBtn:disabled{ opacity:.5; }
+
+/* ================= OVERLAYS & MODALS (NO BLUR FOR FAST FPS) ================= */
+.matchOverlay,.modalBackdrop{
+  position:fixed;
+  inset:0;
+  z-index:200;
+  display:none;
+  align-items:center;
+  justify-content:center;
+  padding:12px;
+  background:#030712e8;
+}
+.matchOverlay.show,.modalBackdrop.show{ display:flex; }
+
+.matchCard,.modalCard{
+  width:min(100%,420px);
+  max-height:88dvh;
+  overflow-y:auto;
+  border-radius:20px;
+  padding:16px 14px;
+  background:linear-gradient(160deg,#13234b,#070d1e);
+  border:1px solid #fbbf2455;
+  text-align:center;
+}
+.modalCard h2{ font-size:17px; font-weight:900; color:#fde047; margin-bottom:6px; }
+.modalCard p.desc{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
+
+.codeHeroBox{
+  background:#050a18;
+  border:1.5px dashed #fbbf2488;
+  border-radius:13px;
+  padding:10px;
+  margin:8px 0;
+}
+.codeHeroValue{
+  font-family:monospace;
+  font-size:26px;
+  font-weight:900;
+  letter-spacing:3px;
+  color:#fde047;
+  margin:4px 0 8px;
+}
+.codeHeroActions,.modalRow2{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-top:8px; }
+.timerPill{
+  display:inline-block;
+  padding:4px 10px;
+  border-radius:999px;
+  background:#f43f5e24;
+  border:1px solid #f43f5e66;
+  color:#fda4af;
+  font-size:11px;
+  font-weight:900;
+  margin-bottom:6px;
+}
+.matchSlots{ display:grid; grid-template-columns:1fr 1fr; gap:6px; margin:10px 0; }
+.matchSlot{
+  background:#060c1b;
+  border:1px solid #ffffff1c;
+  border-radius:10px;
+  padding:7px;
+  display:flex;
+  align-items:center;
+  gap:6px;
+  text-align:left;
+}
+.matchSlot.found{ border-color:#10b981; background:#0a2224; }
+.matchAvatar{
+  width:24px; height:24px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:12px; border:1.5px solid #ffffff28; flex-shrink:0;
+}
+.matchSlotMeta b{ display:block; font-size:10.5px; }
+.matchSlotMeta small{ display:block; font-size:8.5px; color:#94a3b8; }
+
+.settingsGroup,.rulesBox,.historyListBox{
+  text-align:left;
+  background:#060c1c;
+  border:1px solid #ffffff1a;
+  border-radius:12px;
+  padding:9px 11px;
+  margin-bottom:9px;
+}
+.settingRow{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:8px;
+  padding:6px 0;
+  border-bottom:1px solid #ffffff10;
+  font-size:12px;
+  font-weight:700;
+}
+.settingRow:last-child{ border-bottom:0; }
+.togglePill{
+  padding:4px 11px;
+  border-radius:999px;
+  border:1px solid #10b98188;
+  background:#10b98128;
+  color:#6ee7b7;
+  font-size:10.5px;
+  font-weight:900;
+}
+.togglePill.off{
+  border-color:#ffffff24;
+  background:#ffffff10;
+  color:#94a3b8;
+}
+.volumeSlider{ width:110px; accent-color:#facc15; }
+.historyItem{
+  padding:7px 8px;
+  border-radius:9px;
+  background:#0c1b3a;
+  border:1px solid #38bdf82e;
+  margin-bottom:6px;
+  font-size:11px;
+}
+.historyItem:last-child{ margin-bottom:0; }
+.historyItem b{ color:#fde047; }
+
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:14px;
+  transform:translate(-50%,130px);
+  background:#070e20;
+  border:1px solid #fde04766;
+  color:#fff;
+  padding:8px 14px;
+  border-radius:12px;
+  font-size:11.5px;
+  font-weight:700;
+  z-index:260;
+  transition:transform .18s ease;
+  max-width:92vw;
+  text-align:center;
+}
+.toast.show{ transform:translate(-50%,0); }
+
+.victoryPrizeBox{
+  background:#10b98120;
+  border:1.5px solid #fde04777;
+  border-radius:14px;
+  padding:10px;
+  margin:8px 0;
+}
+.victoryPrizeAmt{ font-size:24px; font-weight:900; color:#fde047; }
+.winnerTimerBarWrap{ width:100%; height:6px; border-radius:99px; background:#ffffff1c; overflow:hidden; margin-top:7px; }
+.winnerTimerBarFill{ height:100%; width:100%; background:#10b981; transition:width .2s linear; }
+.modalStack{ display:flex; flex-direction:column; gap:7px; margin-top:8px; }
+</style>
+</head>
+<body>
+
+<div class="confettiLayer" id="confettiLayer"></div>
+<div class="toast" id="toast"></div>
+<div class="emoteToast" id="emoteToast"></div>
+
+<!-- ================= LOBBY SCREEN ================= -->
+<section class="startScreen" id="startScreen">
+  <div class="royalLobbyWrapper">
+    <div class="startCard">
+      <div class="lobbyHeaderRow">
+        <div class="startTopBadge">💎 MY PROFIT 3D LITE</div>
+        <div class="walletBadge" id="walletBadge">💰 ব্যালেন্স: ৳০</div>
+      </div>
+
+      <div class="walletStatusBar" id="walletStatusBar">
+        <div class="walletStatusLeft">
+          <b id="walletDetailText">মাই প্রফিট ব্যালেন্স: ৳০</b>
+          <small id="walletSubText">এন্ট্রি: ৳১০০ • ফি ৫% • জয়ী: ৳১৯০</small>
+        </div>
+        <button type="button" class="depositQuickBtn" id="openDepositModalBtn">💳 ডিপোজিট</button>
+      </div>
+
+      <div class="heroTitleLine">
+        <span class="startLogo">🎲</span>
+        <h1>REAL LUDO 3D</h1>
+      </div>
+      <p class="sub">হালকা, ফাস্ট ও নিরাপদ মাল্টিপ্লেয়ার লুডু এরিনা (Vivo Y16 / Low-End GPU অপ্টিমাইজড)</p>
+
+      <div class="fieldGroup">
+        <div class="fieldLabel">
+          <span>👤 আপনার নাম</span>
+          <span class="uidChip" id="myUidBadge">UID: #U-000000</span>
+        </div>
+        <input type="text" class="usernameInput" id="usernameInput" maxlength="16" placeholder="আপনার নাম লিখুন (যেমন: মাহদী)">
+      </div>
+
+      <div class="fieldGroup">
+        <div class="fieldLabel">
+          <span>💵 ম্যাচ এন্ট্রি টাকা</span>
+          <span id="prizePoolHint" style="color:#fde047;">জয়ী পাবেন: ৳১৯০</span>
+        </div>
+        <div class="betGrid" id="betGrid">
+          <button type="button" class="betBtn" data-bet="50">৳৫০</button>
+          <button type="button" class="betBtn active" data-bet="100">৳১০০</button>
+          <button type="button" class="betBtn" data-bet="500">৳৫০০</button>
+          <button type="button" class="betBtn" data-bet="1000">৳১০০০</button>
+        </div>
+        <div class="customBetRow" id="customBetRow">
+          <span class="customBetPrefix">৳</span>
+          <input type="number" class="customBetInput" id="customBetInput" min="10" max="100000" step="1" placeholder="কাস্টম টাকা লিখুন (যেমন: 200)">
+        </div>
+      </div>
+
+      <div class="fieldGroup">
+        <div class="fieldLabel"><span>👥 রুমের খেলোয়াড় সংখ্যা</span></div>
+        <div class="playerCountRow" id="playerCountRow">
+          <button type="button" class="pCountBtn active" data-count="2">২ জন (1v1)</button>
+          <button type="button" class="pCountBtn" data-count="3">৩ জন</button>
+          <button type="button" class="pCountBtn" data-count="4">৪ জন</button>
+        </div>
+      </div>
+
+      <div class="feeSummaryBanner">
+        <span>🛡️ অ্যাডমিন ফি (<b id="lobbyFeePercentText">5%</b>): <b id="lobbyFeeAmountText">৳১০</b></span>
+        <span class="winHighlight">🏆 জয়ী পাবেন: <b id="lobbyWinAmountText">৳১৯০</b></span>
+      </div>
+
+      <div class="roomActionBox">
+        <button type="button" class="primaryBtn goldBtn" id="createRoomBtn">➕ নতুন রুম কোড তৈরি করুন (৳১০০)</button>
+        <div class="roomJoinRow">
+          <input type="text" class="roomCodeInput" id="joinCodeInput" maxlength="6" placeholder="রুম কোড">
+          <button type="button" class="joinRoomBtn" id="joinRoomBtn">🔗 জয়েন</button>
+        </div>
+      </div>
+
+      <div class="lobbyMiniRow">
+        <button type="button" class="ghostBtn" id="openHistoryBtn">📜 ম্যাচ হিস্ট্রি</button>
+        <button type="button" class="ghostBtn" id="openLobbySettingsBtn">⚙️ থিম ও সেটিংস</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= WAITING OVERLAY ================= -->
+<div class="matchOverlay" id="matchOverlay">
+  <div class="matchCard">
+    <div class="timerPill" id="roomTimerPill">⏳ সময় বাকি: 20:00</div>
+    <div style="font-size:15px;font-weight:900;">বন্ধুদের রুম কোডটি শেয়ার করুন</div>
+    <div style="font-size:10.5px;color:#9fb0cc;margin-top:2px;">সবাই জয়েন হলেই খেলা শুরু হবে (২০ মিনিটের মধ্যে জয়েন না হলে টাকা ফেরত)</div>
+
+    <div class="codeHeroBox">
+      <div style="font-size:10px;color:#9fb0cc;font-weight:800;">আপনার লাইভ রুম কোড</div>
+      <div class="codeHeroValue" id="displayRoomCode">------</div>
+      <div class="codeHeroActions">
+        <button type="button" class="ghostBtn" id="copyRoomCodeBtn">📋 কোড কপি</button>
+        <button type="button" class="ghostBtn" id="shareRoomCodeBtn" style="border-color:#38bdf866;color:#7dd3fc;">📤 শেয়ার</button>
+      </div>
+    </div>
+
+    <div style="font-size:11px;font-weight:800;color:#fde047;" id="waitingCountText">যুক্ত খেলোয়াড়: ১ / ২ জন</div>
+    <div class="matchSlots" id="matchSlots"></div>
+    <button type="button" class="ghostBtn" id="cancelRoomBtn" style="width:100%;border-color:#f43f5e66;color:#fda4af;">✕ রুম বাতিল করুন (টাকা ফেরত)</button>
+  </div>
+</div>
+
+<!-- ================= GAME SHELL ================= -->
+<main class="app" id="gameApp" style="display:none;">
+  <header class="topBar">
+    <div class="brand">
+      <div class="appIconBadge">👑</div>
+      <div class="logo">REAL <span>LUDO</span></div>
+    </div>
+
+    <div class="roomStakePill" id="bannerRoomPill" title="রুম কোড কপি করুন">
+      <span id="bannerRoomCode">রুম: ------</span> • <b id="bannerWinAmt">🏆 ৳১৯০</b>
+    </div>
+
+    <div class="topActions">
+      <span class="connPill" id="connPill">● অনলাইন</span>
+      <button type="button" class="gearBtn" id="openGearSettingsBtn" title="সেটিংস ও নিয়ম">⚙️</button>
+      <button type="button" class="toolBtn" id="leaveMatchBtn" title="বের হন">🚪</button>
+    </div>
+  </header>
+
+  <section class="boardStage">
+    <div class="boardBoundaryWrap">
+      <div class="boardFrame" id="boardFrame">
+        <div class="board" id="board">
+          <div class="home red" id="homeBox-R"><div class="homeInner">
+            <div class="base red" id="R0"></div><div class="base red" id="R1"></div>
+            <div class="base red" id="R2"></div><div class="base red" id="R3"></div>
+          </div></div>
+          <div class="home green" id="homeBox-G"><div class="homeInner">
+            <div class="base green" id="G0"></div><div class="base green" id="G1"></div>
+            <div class="base green" id="G2"></div><div class="base green" id="G3"></div>
+          </div></div>
+          <div class="home blue" id="homeBox-B"><div class="homeInner">
+            <div class="base blue" id="B0"></div><div class="base blue" id="B1"></div>
+            <div class="base blue" id="B2"></div><div class="base blue" id="B3"></div>
+          </div></div>
+          <div class="home yellow" id="homeBox-Y"><div class="homeInner">
+            <div class="base yellow" id="Y0"></div><div class="base yellow" id="Y1"></div>
+            <div class="base yellow" id="Y2"></div><div class="base yellow" id="Y3"></div>
+          </div></div>
+          <div class="center"></div>
+          <div class="previewLayer" id="previewLayer"></div>
+          <div class="fxLayer" id="fxLayer"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="bottomDockArea">
+    <div class="videoDiceDock">
+      <div class="dockPlayerSide leftSide" id="dockLeftSide">
+        <div class="dockSeatPin" id="dockLeftPin"></div>
+        <div class="dockPlayerInfo">
+          <div class="dockPlayerName" id="dockLeftName">আপনি</div>
+          <div class="dockPlayerMeta" id="dockLeftMeta">0/4 • 15s</div>
+        </div>
+      </div>
+
+      <div class="centerDiceStage" id="centerDiceStage" title="পাশা ঘোরান">
+        <div class="diceCountdownRing" id="diceCountdownRing" style="--ring-deg:360deg;--ring-color:#fbbf24;"></div>
+        <div class="centerDiceInnerBox">
+          <div class="diceBoardShadow" id="diceBoardShadow"></div>
+          <div class="cube3d" id="cube-main"></div>
+        </div>
+      </div>
+
+      <div class="dockPlayerSide rightSide" id="dockRightSide">
+        <div class="dockSeatPin" id="dockRightPin"></div>
+        <div class="dockPlayerInfo">
+          <div class="dockPlayerName" id="dockRightName">প্রতিপক্ষ</div>
+          <div class="dockPlayerMeta" id="dockRightMeta">0/4 • 15s</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="bottomStatusBar">
+      <div class="historyTicker">
+        <span class="historyDot" id="historyDot"></span>
+        <span class="historyText" id="historyTickerText">আপনার চালের ডাইসে চাপ দিন</span>
+      </div>
+      <div class="quickActionStrip" id="quickActionStrip">
+        <button type="button" class="emoteBtn" data-emote="😂">😂</button>
+        <button type="button" class="emoteBtn" data-emote="👏">👏</button>
+        <button type="button" class="emoteBtn" data-emote="🔥">🔥</button>
+      </div>
+    </div>
+  </div>
+</main>
+
+<!-- ================= SETTINGS & THEME MODAL ================= -->
+<div class="modalBackdrop" id="gearSettingsModal">
+  <div class="modalCard">
+    <h2>⚙️ গেম সেটিংস, থিম ও নিয়ম</h2>
+    <div class="settingsGroup">
+      <div class="settingRow">
+        <span>🎨 বোর্ড থিম</span>
+        <select id="themeSelect" class="themeSelect" style="width:130px;padding:5px 8px;font-size:11px;">
+          <option value="default">নীল রয়্যাল</option>
+          <option value="emerald">এমerald গ্রীন</option>
+          <option value="royal">পার্পল গোল্ড</option>
+        </select>
+      </div>
+      <div class="settingRow">
+        <span>🎵 ব্যাকগ্রাউন্ড মিউজিক</span>
+        <button type="button" class="togglePill" id="gearMusicToggle">চালু</button>
+      </div>
+      <div class="settingRow">
+        <span>🔊 সাউন্ড এফেক্ট (SFX)</span>
+        <button type="button" class="togglePill" id="gearSoundToggle">চালু</button>
+      </div>
+      <div class="settingRow">
+        <span>🎚️ ভলিউম (<span id="volumePercentLabel">100%</span>)</span>
+        <input type="range" min="0" max="100" value="100" class="volumeSlider" id="soundVolumeSlider">
+      </div>
+      <div class="settingRow">
+        <span>📳 ভাইব্রেশন</span>
+        <button type="button" class="togglePill" id="gearVibToggle">চালু</button>
+      </div>
+    </div>
+    <div class="rulesBox">
+      <div style="font-weight:900;color:#fde047;margin-bottom:4px;">📜 খেলার সংক্ষিপ্ত নিয়ম:</div>
+      <ul style="font-size:11px;line-height:1.55;margin-left:15px;">
+        <li>৬ উঠলে বেস থেকে গুটি বের হয় এবং বোনাস চাল মেলে।</li>
+        <li>নেট সংযোগ বিচ্ছিন্ন হলে স্বয়ংক্রিয়ভাবে রিকানেক্ট ও গ্র্রেস পিরিয়ড কাজ করবে।</li>
+        <li>প্রতি চালের সময় ১৫ সেকেন্ড; সময় শেষ হলে Auto-Play (সর্বোচ্চ ৩ বার)।</li>
+      </ul>
+    </div>
+    <button type="button" class="primaryBtn goldBtn" id="closeGearSettingsBtn">✓ সেভ ও বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- ================= MATCH HISTORY MODAL ================= -->
+<div class="modalBackdrop" id="historyModal">
+  <div class="modalCard">
+    <h2>📜 সাম্প্রতিক ম্যাচ হিস্ট্রি</h2>
+    <div class="historyListBox" id="historyListContainer" style="max-height:52dvh;overflow-y:auto;">
+      <div style="text-align:center;color:#94a3b8;font-size:11px;padding:12px;">এখনও কোনো ম্যাচের রেকর্ড নেই।</div>
+    </div>
+    <button type="button" class="primaryBtn goldBtn" id="closeHistoryBtn">বন্ধ করুন</button>
+  </div>
+</div>
+
+<!-- ================= DEPOSIT MODAL ================= -->
+<div class="modalBackdrop" id="depositModal">
+  <div class="modalCard">
+    <div style="font-size:38px;margin-bottom:4px;">💳</div>
+    <h2>ব্যালেন্স কম — ডিপোজিট করুন</h2>
+    <p class="desc" id="depositModalDesc">এই রুমে খেলার জন্য পর্যাপ্ত ব্যালেন্স নেই।</p>
+    <div class="modalStack">
+      <button type="button" class="primaryBtn goldBtn" id="goMyProfitDepositBtn">📲 মাই প্রফিট ডিপোজিট পেজে যান</button>
+      <button type="button" class="ghostBtn" id="closeDepositModalBtn">✕ বন্ধ করুন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= LEAVE MODAL ================= -->
+<div class="modalBackdrop" id="leaveModal">
+  <div class="modalCard">
+    <h2>🚪 ম্যাচ ছেড়ে বের হবেন?</h2>
+    <p class="desc">চলমান ম্যাচ ছেড়ে গেলে প্রতিপক্ষ অটোমেটিক জয়ী হয়ে যাবে।</p>
+    <div class="modalRow2">
+      <button type="button" class="ghostBtn" id="cancelLeaveBtn">থাকুন</button>
+      <button type="button" class="primaryBtn" id="confirmLeaveBtn" style="background:#dc2626;">বের হন</button>
+    </div>
+  </div>
+</div>
+
+<!-- ================= WINNER MODAL ================= -->
+<div class="modalBackdrop" id="winnerModal">
+  <div class="modalCard" style="border-color:#fde047;">
+    <div style="font-size:48px;margin-bottom:4px;">🏆</div>
+    <h2 id="winHeading">অভিনন্দন! বিজয়ী হয়েছেন</h2>
+    <p class="desc" id="winSubtext" style="color:#e2e8f0;font-weight:700;">দারুণ খেলেছেন!</p>
+    <div class="victoryPrizeBox">
+      <div style="font-size:10.5px;color:#7dd3fc;font-weight:800;">বিজয়ী পুরস্কার (ফি বাদে)</div>
+      <div class="victoryPrizeAmt" id="winnerPrizeAmt">৳১৯০</div>
+      <div style="font-size:10px;color:#cbd5e1;" id="winnerFeeBreakdownText"></div>
+      <div style="font-size:10.5px;color:#86efac;margin-top:4px;" id="winnerCountdownText">১৫ সেকেন্ডে লবিতে ফিরবে...</div>
+      <div class="winnerTimerBarWrap"><div class="winnerTimerBarFill" id="winnerTimerBarFill"></div></div>
+    </div>
+    <div class="modalStack">
+      <button type="button" class="primaryBtn goldBtn" id="winRematchBtn">🔄 একই এন্ট্রিতে নতুন রুম (রিম্যাচ)</button>
+      <button type="button" class="ghostBtn" id="winPlayAgainBtn">🏠 লবিতে ফিরে যান</button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {
+  getDatabase, ref, set, get, update, remove, onValue, runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+/* NOTE: Production-এ ব্যালেন্স কাটা, পুরস্কার দেওয়া ও ফি হিসাব অবশ্যই
+   Firebase Cloud Functions / Server-side API-এর মাধ্যমে করা উচিত। */
+const firebaseConfig = {
+  apiKey: "AIzaSyCGP6axRK-o-AX6AKrw69BmxZEkR4ULObI",
+  authDomain: "ludo-tournament-6cbfb.firebaseapp.com",
+  databaseURL: "https://ludo-tournament-6cbfb-default-rtdb.firebaseio.com",
+  projectId: "ludo-tournament-6cbfb",
+  storageBucket: "ludo-tournament-6cbfb.firebasestorage.app",
+  messagingSenderId: "1033665155810",
+  appId: "1:1033665155810:web:d99a040e5f1a9af84644bb"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getDatabase(app);
+
+const STORAGE_KEYS = {
+  WALLET: "real_ludo_mp_wallet_v1",
+  UID: "real_ludo_mp_uid_v1",
+  NAME: "real_ludo_mp_name_v1",
+  SOUND: "real_ludo_mp_sound_v1",
+  MUSIC: "real_ludo_mp_music_v1",
+  VIB: "real_ludo_mp_vib_v1",
+  VOLUME: "real_ludo_mp_volume_v1",
+  THEME: "real_ludo_mp_theme_v1",
+  ACTIVE_ROOM: "real_ludo_mp_active_room_v1",
+  HISTORY: "real_ludo_mp_history_v1"
+};
+
+const DEFAULT_ADMIN_FEE_PERCENT = 5;
+const ROOM_EXPIRY_MS = 20 * 60 * 1000;
+const TURN_DURATION_MS = 15000;
+const WINNER_CELEBRATION_MS = 15000;
+const MAX_AUTO_STRIKES = 3;
+const FINISH_STEP = 56;
+const HOME_LANE_START_STEP = 51;
+const HOME_LANE_END_STEP = 55;
+
+const COLORS = {
+  R: { id: "R", name: "লাল", cls: "red", start: 0, color: "#ef233c" },
+  G: { id: "G", name: "সবুজ", cls: "green", start: 13, color: "#10b981" },
+  Y: { id: "Y", name: "হলুদ", cls: "yellow", start: 26, color: "#facc15" },
+  B: { id: "B", name: "নীল", cls: "blue", start: 39, color: "#0284c7" }
+};
+
+const PATH = [
+  [6,1],[6,2],[6,3],[6,4],[6,5],
+  [5,6],[4,6],[3,6],[2,6],[1,6],[0,6],
+  [0,7],[0,8],
+  [1,8],[2,8],[3,8],[4,8],[5,8],
+  [6,9],[6,10],[6,11],[6,12],[6,13],[6,14],
+  [7,14],[8,14],
+  [8,13],[8,12],[8,11],[8,10],[8,9],
+  [9,8],[10,8],[11,8],[12,8],[13,8],[14,8],
+  [14,7],[14,6],
+  [13,6],[12,6],[11,6],[10,6],[9,6],
+  [8,5],[8,4],[8,3],[8,2],[8,1],[8,0],
+  [7,0],[6,0]
+];
+const SAFE = new Set([0, 8, 13, 21, 26, 34, 39, 47]);
+const HOME_LANE = {
+  R: [[7,1],[7,2],[7,3],[7,4],[7,5]],
+  G: [[1,7],[2,7],[3,7],[4,7],[5,7]],
+  Y: [[7,13],[7,12],[7,11],[7,10],[7,9]],
+  B: [[13,7],[12,7],[11,7],[10,7],[9,7]]
+};
+const CUBE_FACE_EULER = {
+  1: { x: 0, y: 0 }, 6: { x: 0, y: 180 },
+  2: { x: 0, y: -90 }, 5: { x: 0, y: 90 },
+  3: { x: -90, y: 0 }, 4: { x: 90, y: 0 }
+};
+const FACE_PIPS = {
+  1: [4], 2: [2,6], 3: [2,4,6],
+  4: [0,2,6,8], 5: [0,2,4,6,8], 6: [0,2,3,5,6,8]
+};
+
+const state = {
+  userUid: "",
+  username: "খেলোয়াড়",
+  wallet: 0,
+  betAmount: 100,
+  playerCount: 2,
+  adminFeePercent: DEFAULT_ADMIN_FEE_PERCENT,
+  myColor: "R",
+  roomCode: "",
+  roomUnsubscribe: null,
+  expiryInterval: null,
+  turnTimerInterval: null,
+  winnerCelebrationInterval: null,
+  roomData: null,
+  stealthBoostEnabled: false,
+  adminMusicUrl: "",
+  localAnimating: false,
+  rolling: false,
+  autoHandlingTurn: false,
+  lastProcessedActionId: "",
+  lastProcessedEmoteId: "",
+  lastTickSecond: -1,
+  lastDockLeftColor: "",
+  lastDockRightColor: "",
+  rewardCreditedForRoom: "",
+  winnerHandledForRoom: "",
+  sound: true,
+  music: true,
+  vibration: true,
+  volume: 1.0,
+  theme: "default"
+};
+
+/* ================= SVG CACHE (HUGE FPS BOOST) ================= */
+const PIN_SVG_CACHE = {};
+function getCachedPinSvg(colorKey) {
+  if (PIN_SVG_CACHE[colorKey]) return PIN_SVG_CACHE[colorKey];
+  const cls = COLORS[colorKey]?.cls || "red";
+  const markup = `
+    <svg viewBox="0 0 64 80" xmlns="http://www.w3.org/2000/svg">
+      <path d="M32 4C16.5 4 4 16.5 4 32C4 49.8 32 76 32 76C32 76 60 49.8 60 32C60 16.5 47.5 4 32 4Z"
+        fill="var(--${cls})" stroke="#ffffff" stroke-width="3.2" stroke-linejoin="round"/>
+      <circle cx="32" cy="31" r="12" fill="#ffffff" fill-opacity="0.92"/>
+      <circle cx="32" cy="31" r="7" fill="var(--${cls}-dark)"/>
+    </svg>`;
+  PIN_SVG_CACHE[colorKey] = markup;
+  return markup;
+}
+
+/* ================= ECONOMICS & HELPERS ================= */
+function normalizeFeePercent(rawVal) {
+  const num = Number(typeof rawVal === "object" && rawVal !== null ? (rawVal.percent ?? rawVal.feePercent ?? DEFAULT_ADMIN_FEE_PERCENT) : rawVal);
+  return Number.isNaN(num) ? DEFAULT_ADMIN_FEE_PERCENT : Math.max(0, Math.min(90, num));
+}
+function getEffectiveFeePercent(roomObj = null) {
+  if (roomObj && typeof roomObj.adminFeePercent === "number") return normalizeFeePercent(roomObj.adminFeePercent);
+  return normalizeFeePercent(state.adminFeePercent);
+}
+function calcMatchEconomics(bet, count, feeOverride = null) {
+  const stake = Math.max(0, Number(bet) || 0);
+  const players = Math.max(2, Number(count) || 2);
+  const feePct = feeOverride !== null ? normalizeFeePercent(feeOverride) : getEffectiveFeePercent(state.roomData);
+  const grossPool = stake * players;
+  const adminFeeAmount = Math.round((grossPool * feePct) / 100);
+  return { stake, players, feePct, grossPool, adminFeeAmount, winnerPrize: Math.max(0, grossPool - adminFeeAmount) };
+}
+function formatTk(num) { return "৳" + Number(num || 0).toLocaleString("bn-BD"); }
+function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
+function showToast(msg, ms = 2000) {
+  const el = document.getElementById("toast");
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(window.__ludoToast);
+  window.__ludoToast = setTimeout(() => el.classList.remove("show"), ms);
+}
+function copyTextSafe(text, successMsg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => {});
+  }
+}
+function postToMyProfit(payload) {
+  try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*"); } catch (_) {}
+  try { if (window.AndroidBridge?.onGameEvent) window.AndroidBridge.onGameEvent(JSON.stringify(payload)); } catch (_) {}
+}
+function getOrCreateUid() {
+  try {
+    const s = localStorage.getItem(STORAGE_KEYS.UID);
+    if (s && s.trim()) return s.trim();
+    const fresh = "U" + (100000 + Math.floor(Math.random() * 899999));
+    localStorage.setItem(STORAGE_KEYS.UID, fresh);
+    return fresh;
+  } catch (_) { return "U" + (100000 + Math.floor(Math.random() * 899999)); }
+}
+function saveWalletLocal() {
+  try { localStorage.setItem(STORAGE_KEYS.WALLET, String(state.wallet)); } catch (_) {}
+  updateLobbyUI();
+}
+function applyTheme(t) {
+  state.theme = t || "default";
+  document.body.classList.remove("theme-emerald", "theme-royal");
+  if (state.theme === "emerald") document.body.classList.add("theme-emerald");
+  if (state.theme === "royal") document.body.classList.add("theme-royal");
+  const sel = document.getElementById("themeSelect");
+  if (sel) sel.value = state.theme;
+  try { localStorage.setItem(STORAGE_KEYS.THEME, state.theme); } catch (_) {}
+}
+
+/* ================= MATCH HISTORY ================= */
+function saveMatchHistory(entry) {
+  try {
+    const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "[]");
+    arr.unshift(entry);
+    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(arr.slice(0, 20)));
+  } catch (_) {}
+}
+function renderMatchHistory() {
+  const box = document.getElementById("historyListContainer");
+  if (!box) return;
+  let arr = [];
+  try { arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "[]"); } catch (_) {}
+  if (!arr.length) {
+    box.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:11px;padding:12px;">এখনও কোনো ম্যাচের রেকর্ড নেই।</div>`;
+    return;
+  }
+  box.innerHTML = arr.map(item => `
+    <div class="historyItem">
+      <div><b>রুম: ${item.code}</b> • ${item.isWin ? "🏆 জয়" : "😔 পরাজয়"} • ${formatTk(item.prize)}</div>
+      <div style="color:#94a3b8;font-size:10px;margin-top:2px;">বিজয়ী: ${item.winnerName} • এন্ট্রি: ${formatTk(item.stake)} • ${item.date}</div>
+    </div>
+  `).join("");
+}
+
+/* ================= CONSOLIDATED FIREBASE CONFIG SYNC ================= */
+function syncFirebaseConfigAndConnection() {
+  // Online/Offline indicator for reconnect resilience
+  onValue(ref(db, ".info/connected"), (snap) => {
+    const pill = document.getElementById("connPill");
+    if (!pill) return;
+    const ok = snap.val() === true;
+    pill.textContent = ok ? "● অনলাইন" : "● অফলাইন...";
+    pill.classList.toggle("offline", !ok);
+  });
+
+  // Single listener on ludoConfig (instead of 6 separate listeners)
+  onValue(ref(db, "ludoConfig"), (snap) => {
+    if (!snap.exists()) return;
+    const cfg = snap.val() || {};
+    const feeVal = cfg.adminFeePercent ?? cfg.feePercent ?? cfg.commissionPercent ?? cfg.settings?.adminFeePercent;
+    if (feeVal !== undefined) {
+      state.adminFeePercent = normalizeFeePercent(feeVal);
+      updateLobbyUI();
+    }
+    if (cfg.music) {
+      const url = typeof cfg.music === "string" ? cfg.music : (cfg.music.url || cfg.music.src || "");
+      state.adminMusicUrl = String(url || "").trim();
+      if (document.getElementById("gameApp").style.display !== "none" && state.music) SoundFX.syncBackgroundMusic();
+    }
+  });
+
+  if (!state.userUid) return;
+  onValue(ref(db, `users/${state.userUid}`), (snap) => {
+    if (!snap.exists()) return;
+    const u = snap.val() || {};
+    if (typeof u.balance === "number") { state.wallet = Math.max(0, u.balance); saveWalletLocal(); }
+    if (u.name && !document.getElementById("usernameInput").value.trim()) {
+      state.username = String(u.name).trim();
+      document.getElementById("usernameInput").value = state.username;
+    }
+    state.stealthBoostEnabled = Boolean(u.ludoBoost === true);
+  });
+}
+
+async function updateRemoteUserBalance(uid, delta, reason, extraMeta = {}) {
+  if (!uid) return;
+  await runTransaction(ref(db, `users/${uid}/balance`), (cur) => Math.max(0, (typeof cur === "number" ? cur : state.wallet) + delta));
+  await update(ref(db, `users/${uid}`), { uid, name: state.username, lastReason: reason, ...extraMeta, updatedAt: Date.now() });
+}
+
+/* ================= LIGHTWEIGHT WEB AUDIO SFX ================= */
+const SoundFX = (() => {
+  let ctx = null, fallbackInterval = null, step = 0, adminAudioEl = null;
+  function ensureCtx() {
+    if (!state.sound && !state.music) return null;
+    if (!ctx) {
+      const C = window.AudioContext || window.webkitAudioContext;
+      if (C) ctx = new C();
+    }
+    if (ctx && ctx.state === "suspended") ctx.resume().catch(() => {});
+    return ctx;
+  }
+  function tone(freq, dur, type = "sine", vol = 0.14, delay = 0) {
+    if (!state.sound) return;
+    const a = ensureCtx(); if (!a) return;
+    try {
+      const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
+      o.type = type; o.frequency.setValueAtTime(freq, t);
+      g.gain.setValueAtTime(Math.max(0.001, vol * state.volume), t);
+      g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
+    } catch (_) {}
+  }
+  function syncBackgroundMusic() {
+    const inGame = document.getElementById("gameApp").style.display !== "none";
+    if (!inGame || !state.music) { stopAllMusic(); return; }
+    if (state.adminMusicUrl) {
+      if (fallbackInterval) { clearInterval(fallbackInterval); fallbackInterval = null; }
+      if (!adminAudioEl) { adminAudioEl = new Audio(); adminAudioEl.loop = true; }
+      adminAudioEl.volume = Math.min(1, 0.7 * state.volume);
+      if (adminAudioEl.src !== state.adminMusicUrl) adminAudioEl.src = state.adminMusicUrl;
+      adminAudioEl.play().catch(() => {});
+    } else if (!fallbackInterval) {
+      const notes = [392, 440, 523, 659];
+      fallbackInterval = setInterval(() => {
+        if (!state.music || document.getElementById("gameApp").style.display === "none") return;
+        const a = ensureCtx(); if (!a) return;
+        const o = a.createOscillator(), g = a.createGain();
+        o.type = "triangle"; o.frequency.value = notes[step++ % notes.length];
+        g.gain.setValueAtTime(0.03 * state.volume, a.currentTime);
+        g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.2);
+        o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.22);
+      }, 480);
+    }
+  }
+  function stopAllMusic() {
+    if (fallbackInterval) { clearInterval(fallbackInterval); fallbackInterval = null; }
+    if (adminAudioEl) { try { adminAudioEl.pause(); } catch (_) {} }
+  }
+  return {
+    syncBackgroundMusic, stopAllMusic,
+    play(ev) {
+      if (!state.sound) return;
+      if (ev === "click") tone(720, 0.04, "triangle", 0.1);
+      else if (ev === "tick") tone(960, 0.03, "sine", 0.09);
+      else if (ev === "dice_land") tone(280, 0.06, "triangle", 0.18);
+      else if (ev === "six") { tone(587, 0.08, "triangle", 0.18); tone(880, 0.14, "sine", 0.2, 0.07); }
+      else if (ev === "token_move") tone(540, 0.035, "sine", 0.12);
+      else if (ev === "token_out") { tone(523, 0.07); tone(784, 0.12, "sine", 0.16, 0.06); }
+      else if (ev === "capture") { tone(220, 0.18, "sawtooth", 0.14); tone(660, 0.1, "sine", 0.14, 0.08); }
+      else if (ev === "winner") { tone(523, 0.14); tone(659, 0.14, "triangle", 0.16, 0.1); tone(1046, 0.25, "sine", 0.2, 0.2); }
+      else if (ev === "turn_chime") tone(620, 0.06, "sine", 0.1);
+      else if (ev === "emote") tone(780, 0.06, "sine", 0.12);
+    }
+  };
+})();
+function triggerVibration(p) { if (state.vibration && navigator.vibrate) try { navigator.vibrate(p); } catch (_) {} }
+
+/* ================= 3D CUBE DICE ================= */
+function buildMain3DCube() {
+  const cube = document.getElementById("cube-main");
+  if (!cube) return;
+  cube.innerHTML = "";
+  [1,2,3,4,5,6].forEach(n => {
+    const f = document.createElement("div");
+    f.className = `cubeFace f${n}`;
+    const setP = new Set(FACE_PIPS[n]);
+    for (let i = 0; i < 9; i++) {
+      const s = document.createElement("span");
+      if (setP.has(i)) s.className = "cPip" + ((n === 1 || n === 6) ? " redDot" : "");
+      f.appendChild(s);
+    }
+    cube.appendChild(f);
+  });
+  setMainCubeValue(1);
+}
+function setMainCubeValue(val) {
+  const cube = document.getElementById("cube-main");
+  if (!cube) return;
+  const e = CUBE_FACE_EULER[Math.max(1, Math.min(6, Number(val) || 1))];
+  cube.style.transform = `translate3d(0,0,4px) rotateX(${e.x}deg) rotateY(${e.y}deg)`;
+}
+function animatePhysics3DDiceRoll(targetFace) {
+  return new Promise(resolve => {
+    const cube = document.getElementById("cube-main");
+    if (!cube) return resolve();
+    const v = Math.max(1, Math.min(6, Number(targetFace) || 1));
+    const end = CUBE_FACE_EULER[v];
+    const startX = (Math.random() * 140) - 70;
+    const startY = (Math.random() * 140) - 70;
+    const finX = end.x + 720, finY = end.y + 720;
+    const dur = 560, t0 = performance.now();
+    function frame(now) {
+      const t = Math.min(1, (now - t0) / dur);
+      const p = 1 - Math.pow(1 - t, 3.5);
+      const lift = -Math.sin(t * Math.PI) * 10;
+      cube.style.transform = `translate3d(0,${lift.toFixed(1)}px,10px) rotateX(${(startX + (finX - startX) * p).toFixed(1)}deg) rotateY(${(startY + (finY - startY) * p).toFixed(1)}deg)`;
+      if (t < 1) requestAnimationFrame(frame);
+      else { setMainCubeValue(v); SoundFX.play(v === 6 ? "six" : "dice_land"); resolve(); }
+    }
+    requestAnimationFrame(frame);
+  });
+}
+
+/* ================= PARTICLES & CONFETTI (LOW COUNT FOR MOBILE) ================= */
+function spawnBurstAt(xPx, yPx, colorHex, count = 8) {
+  const layer = document.getElementById("fxLayer"); if (!layer) return;
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    p.className = "particle";
+    const a = (Math.PI * 2 * i) / count;
+    p.style.left = `${xPx}px`; p.style.top = `${yPx}px`;
+    p.style.background = i % 2 === 0 ? colorHex : "#fde047";
+    p.style.setProperty("--dx", `${Math.cos(a) * 24}px`);
+    p.style.setProperty("--dy", `${Math.sin(a) * 24}px`);
+    layer.appendChild(p);
+    setTimeout(() => p.remove(), 420);
+  }
+}
+function launchConfetti(durationMs = 10000) {
+  const layer = document.getElementById("confettiLayer");
+  layer.innerHTML = "";
+  const palette = ["#38bdf8", "#facc15", "#10b981", "#f472b6", "#ffffff"];
+  for (let i = 0; i < 36; i++) {
+    const piece = document.createElement("span");
+    piece.className = "confettiPiece";
+    piece.style.left = `${Math.random() * 100}%`;
+    piece.style.width = "7px"; piece.style.height = "10px";
+    piece.style.background = palette[i % palette.length];
+    piece.style.animationDelay = `${Math.random() * 2.5}s`;
+    piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`);
+    piece.style.setProperty("--rot", `${360 + Math.random() * 540}deg`);
+    piece.style.setProperty("--dur", `${2.4 + Math.random() * 1.4}s`);
+    layer.appendChild(piece);
+  }
+  setTimeout(() => { layer.innerHTML = ""; }, durationMs);
+}
+function shakeBoardFrame() {
+  const f = document.getElementById("boardFrame"); if (!f) return;
+  f.classList.remove("shakeBoard"); void f.offsetWidth; f.classList.add("shakeBoard");
+}
+
+/* ================= LOBBY & ROOM MANAGEMENT ================= */
+function updateLobbyUI() {
+  const enough = state.wallet >= state.betAmount && state.betAmount > 0;
+  const econ = calcMatchEconomics(state.betAmount, state.playerCount);
+  document.getElementById("walletBadge").textContent = `💰 ব্যালেন্স: ${formatTk(state.wallet)}`;
+  document.getElementById("walletBadge").classList.toggle("low", !enough);
+  document.getElementById("myUidBadge").textContent = `UID: #${state.userUid}`;
+  document.getElementById("prizePoolHint").textContent = `জয়ী পাবেন: ${formatTk(econ.winnerPrize)}`;
+  document.getElementById("lobbyFeePercentText").textContent = `${econ.feePct}%`;
+  document.getElementById("lobbyFeeAmountText").textContent = formatTk(econ.adminFeeAmount);
+  document.getElementById("lobbyWinAmountText").textContent = formatTk(econ.winnerPrize);
+  document.getElementById("walletStatusBar").classList.toggle("insufficient", !enough);
+  document.getElementById("walletDetailText").textContent = enough ? `মাই প্রফিট ব্যালেন্স: ${formatTk(state.wallet)}` : `⚠️ ব্যালেন্স অপর্যাপ্ত: ${formatTk(state.wallet)}`;
+  document.getElementById("walletSubText").textContent = `এন্ট্রি: ${formatTk(econ.stake)} • ফি ${econ.feePct}% • জয়ী: ${formatTk(econ.winnerPrize)}`;
+  document.getElementById("createRoomBtn").textContent = `➕ নতুন রুম কোড তৈরি করুন (${formatTk(econ.stake)})`;
+}
+
+function playersForCount(count) {
+  if (count === 2) return ["R", "Y"];
+  if (count === 3) return ["R", "G", "Y"];
+  return ["R", "G", "Y", "B"];
+}
+function generateUniqueRoomCode() {
+  const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+  let c = ""; for (let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
+  return c;
+}
+
+async function createMultiplayerRoom() {
+  state.username = document.getElementById("usernameInput").value.trim() || "খেলোয়াড়";
+  try { localStorage.setItem(STORAGE_KEYS.NAME, state.username); } catch (_) {}
+  if (state.wallet < state.betAmount) {
+    document.getElementById("depositModal").classList.add("show");
+    return;
+  }
+  const btn = document.getElementById("createRoomBtn");
+  btn.disabled = true; btn.textContent = "⏳ রুম তৈরি হচ্ছে...";
+  try {
+    const code = generateUniqueRoomCode();
+    const econ = calcMatchEconomics(state.betAmount, state.playerCount);
+    const seatsOrder = playersForCount(state.playerCount);
+    const hostColor = seatsOrder[Math.floor(Math.random() * seatsOrder.length)];
+    const now = Date.now();
+    const initialTokens = {}; seatsOrder.forEach(c => initialTokens[c] = [-1,-1,-1,-1]);
+
+    state.wallet -= econ.stake; saveWalletLocal();
+    await updateRemoteUserBalance(state.userUid, -econ.stake, `room_create_${code}`);
+    postToMyProfit({ type: "MY_PROFIT_DEDUCT_BALANCE", amount: econ.stake, newBalance: state.wallet, roomCode: code, uid: state.userUid });
+
+    await set(ref(db, `rooms/${code}`), {
+      code, hostUid: state.userUid, stake: econ.stake, grossPool: econ.grossPool,
+      adminFeePercent: econ.feePct, adminFeeDeducted: econ.adminFeeAmount, prizePool: econ.winnerPrize,
+      maxPlayers: state.playerCount, playerCount: 1, seatsOrder,
+      players: { [hostColor]: { uid: state.userUid, name: state.username, color: hostColor, autoStrikes: 0, joinedAt: now } },
+      status: "waiting", createdAt: now, expiresAt: now + ROOM_EXPIRY_MS,
+      turn: 0, turnDeadline: now + TURN_DURATION_MS, dice: 1, hasRolled: false, sixStreak: 0,
+      tokens: initialTokens, lastAction: `${state.username} রুম তৈরি করেছেন`, actionId: `init_${now}`, winnerColor: ""
+    });
+    state.roomCode = code; state.myColor = hostColor;
+    try { localStorage.setItem(STORAGE_KEYS.ACTIVE_ROOM, code); } catch (_) {}
+    subscribeToRoom(code);
+  } catch (e) {
+    showToast("❌ রুম তৈরি হয়নি, ইন্টারনেট চেক করুন");
+  } finally {
+    btn.disabled = false; updateLobbyUI();
+  }
+}
+
+async function joinMultiplayerRoom() {
+  state.username = document.getElementById("usernameInput").value.trim() || "খেলোয়াড়";
+  try { localStorage.setItem(STORAGE_KEYS.NAME, state.username); } catch (_) {}
+  const rawCode = document.getElementById("joinCodeInput").value.trim().toUpperCase();
+  if (rawCode.length < 4) return showToast("⚠️ সঠিক রুম কোড লিখুন");
+
+  const snap = await get(ref(db, `rooms/${rawCode}`));
+  if (!snap.exists()) return showToast("❌ এই কোডে কোনো রুম পাওয়া যায়নি");
+  const rData = snap.val();
+
+  const existing = Object.entries(rData.players || {}).find(([, p]) => p && p.uid === state.userUid);
+  if (existing) {
+    state.roomCode = rawCode; state.myColor = existing[0];
+    try { localStorage.setItem(STORAGE_KEYS.ACTIVE_ROOM, rawCode); } catch (_) {}
+    return subscribeToRoom(rawCode);
+  }
+  if (rData.status !== "waiting") return showToast("⚠️ এই ম্যাচ ইতিমধ্যে শুরু হয়ে গেছে");
+  const reqStake = Number(rData.stake) || 100;
+  if (state.wallet < reqStake) {
+    document.getElementById("depositModal").classList.add("show");
+    return;
+  }
+
+  let assignedColor = null;
+  const tx = await runTransaction(ref(db, `rooms/${rawCode}`), (cur) => {
+    if (!cur || cur.status !== "waiting") return cur;
+    const seats = cur.seatsOrder || playersForCount(cur.maxPlayers || 2);
+    cur.players = cur.players || {};
+    const open = seats.filter(c => !cur.players[c]);
+    if (!open.length) return;
+    assignedColor = open[Math.floor(Math.random() * open.length)];
+    cur.players[assignedColor] = { uid: state.userUid, name: state.username, color: assignedColor, autoStrikes: 0, joinedAt: Date.now() };
+    cur.playerCount = Object.keys(cur.players).length;
+    if (cur.playerCount >= (cur.maxPlayers || 2)) {
+      cur.status = "playing";
+      cur.turn = Math.floor(Math.random() * seats.length);
+      cur.turnDeadline = Date.now() + TURN_DURATION_MS;
+      cur.lastAction = "সবাই যুক্ত! খেলা শুরু হয়েছে";
+    }
+    return cur;
+  });
+  if (!tx.committed || !assignedColor) return showToast("⚠️ রুমে জয়েন করা যায়নি");
+
+  state.wallet -= reqStake; saveWalletLocal();
+  await updateRemoteUserBalance(state.userUid, -reqStake, `room_join_${rawCode}`);
+  state.roomCode = rawCode; state.myColor = assignedColor;
+  try { localStorage.setItem(STORAGE_KEYS.ACTIVE_ROOM, rawCode); } catch (_) {}
+  subscribeToRoom(rawCode);
+}
+
+async function handleRoomExpired(code, rData) {
+  try {
+    if (rData?.players) {
+      const stake = Number(rData.stake) || 0;
+      for (const [, p] of Object.entries(rData.players)) {
+        if (p?.uid && stake > 0) {
+          if (p.uid === state.userUid) { state.wallet += stake; saveWalletLocal(); }
+          await updateRemoteUserBalance(p.uid, stake, `room_expired_${code}`);
+        }
+      }
+    }
+    await remove(ref(db, `rooms/${code}`));
+  } catch (_) {}
+}
+
+function cleanupRoomListeners() {
+  if (state.roomUnsubscribe) { state.roomUnsubscribe(); state.roomUnsubscribe = null; }
+  if (state.expiryInterval) { clearInterval(state.expiryInterval); state.expiryInterval = null; }
+  if (state.turnTimerInterval) { clearInterval(state.turnTimerInterval); state.turnTimerInterval = null; }
+  if (state.winnerCelebrationInterval) { clearInterval(state.winnerCelebrationInterval); state.winnerCelebrationInterval = null; }
+  state.rolling = false; state.localAnimating = false; state.autoHandlingTurn = false;
+  SoundFX.stopAllMusic();
+}
+
+function subscribeToRoom(code) {
+  cleanupRoomListeners();
+  state.roomUnsubscribe = onValue(ref(db, `rooms/${code}`), (snap) => {
+    if (!snap.exists()) {
+      cleanupRoomListeners();
+      try { localStorage.removeItem(STORAGE_KEYS.ACTIVE_ROOM); } catch (_) {}
+      document.getElementById("matchOverlay").classList.remove("show");
+      document.getElementById("winnerModal").classList.remove("show");
+      document.getElementById("gameApp").style.display = "none";
+      document.getElementById("startScreen").style.display = "flex";
+      state.roomCode = ""; state.roomData = null; updateLobbyUI();
+      return;
+    }
+    const d = snap.val();
+    state.roomData = d;
+    if (d.players) {
+      const mine = Object.entries(d.players).find(([, p]) => p?.uid === state.userUid);
+      if (mine) state.myColor = mine[0];
+    }
+    if (d.status === "waiting") renderWaitingRoomOverlay(d);
+    else {
+      document.getElementById("matchOverlay").classList.remove("show");
+      if (document.getElementById("gameApp").style.display === "none") enterActiveGameBoard(d);
+      syncBoardFromRemote(d);
+    }
+  });
+
+  // Optimized timers: 1000ms for expiry, 500ms for turn countdown (instead of 140ms!)
+  state.expiryInterval = setInterval(async () => {
+    const d = state.roomData;
+    if (!d || d.status !== "waiting") return;
+    const rem = (d.expiresAt || 0) - Date.now();
+    if (rem <= 0) { clearInterval(state.expiryInterval); await handleRoomExpired(code, d); }
+    else {
+      const m = Math.floor(rem / 60000), s = Math.floor((rem % 60000) / 1000);
+      document.getElementById("roomTimerPill").textContent = `⏳ সময় বাকি: ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
+    }
+  }, 1000);
+
+  state.turnTimerInterval = setInterval(() => updateTurnCountdownAndAutoPlay(), 500);
+}
+
+function renderWaitingRoomOverlay(d) {
+  document.getElementById("displayRoomCode").textContent = d.code;
+  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+  const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
+  document.getElementById("waitingCountText").textContent =
+    `যুক্ত খেলোয়াড়: ${Object.keys(d.players || {}).length} / ${d.maxPlayers} জন • জয়ী: ${formatTk(econ.winnerPrize)}`;
+  const wrap = document.getElementById("matchSlots");
+  wrap.innerHTML = seats.map(c => {
+    const p = d.players?.[c];
+    return `<div class="matchSlot ${p ? "found" : ""}">
+      <div class="matchAvatar" style="border-color:${COLORS[c].color}">${p ? "🧑" : "⏳"}</div>
+      <div class="matchSlotMeta"><b>${p ? p.name : "অপেক্ষমান..."}</b><small>${COLORS[c].name} ঘর</small></div>
+    </div>`;
+  }).join("");
+  document.getElementById("matchOverlay").classList.add("show");
+}
+
+/* ================= BOARD & TOKEN RENDER ================= */
+function enterActiveGameBoard(d) {
+  document.getElementById("startScreen").style.display = "none";
+  document.getElementById("winnerModal").classList.remove("show");
+  document.getElementById("gameApp").style.display = "flex";
+  const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
+  document.getElementById("bannerRoomCode").textContent = `রুম: ${d.code}`;
+  document.getElementById("bannerWinAmt").textContent = `🏆 ${formatTk(econ.winnerPrize)}`;
+  buildBoard(); buildMain3DCube();
+  createTokens(d.seatsOrder || playersForCount(d.maxPlayers || 2));
+  if (state.music) SoundFX.syncBackgroundMusic();
+}
+
+function buildBoard() {
+  const board = document.getElementById("board");
+  board.querySelectorAll(".cell").forEach(c => c.remove());
+  PATH.forEach(([r, c], idx) => {
+    const cell = document.createElement("div");
+    cell.className = "cell"; cell.style.gridRow = r + 1; cell.style.gridColumn = c + 1;
+    if (SAFE.has(idx)) {
+      cell.classList.add("starCell");
+      cell.innerHTML = `<svg class="starSvg" viewBox="0 0 24 24" fill="#64748b"><polygon points="12,2 15.1,8.2 22,9.2 17,14 18.2,21 12,17.7 5.8,21 7,14 2,9.2 8.9,8.2"/></svg>`;
+    }
+    if (idx === 0) cell.classList.add("startCell", "red");
+    if (idx === 13) cell.classList.add("startCell", "green");
+    if (idx === 26) cell.classList.add("startCell", "yellow");
+    if (idx === 39) cell.classList.add("startCell", "blue");
+    board.appendChild(cell);
+  });
+  ["R","G","Y","B"].forEach(k => HOME_LANE[k].forEach(([r,c]) => {
+    const cell = document.createElement("div");
+    cell.className = `cell lane ${COLORS[k].cls}`;
+    cell.style.gridRow = r + 1; cell.style.gridColumn = c + 1;
+    board.appendChild(cell);
+  }));
+}
+
+function createTokens(seats) {
+  const board = document.getElementById("board");
+  board.querySelectorAll(".token").forEach(t => t.remove());
+  seats.forEach(p => {
+    for (let i = 0; i < 4; i++) {
+      const t = document.createElement("div");
+      t.className = `token ${COLORS[p].cls}`; t.id = `token-${p}-${i}`;
+      t.innerHTML = getCachedPinSvg(p);
+      t.addEventListener("click", () => onTokenClicked(p, i));
+      board.appendChild(t);
+    }
+  });
+}
+
+function getMainTrackGlobalIndex(p, s) { return (COLORS[p].start + s) % 52; }
+function canMove(map, p, i, roll) {
+  const v = map?.[p]?.[i];
+  if (typeof v !== "number" || v === FINISH_STEP) return false;
+  return v === -1 ? roll === 6 : (v + roll <= FINISH_STEP);
+}
+function getMovableTokens(map, p, roll) {
+  const r = []; for (let i = 0; i < 4; i++) if (canMove(map, p, i, roll)) r.push(i);
+  return r;
+}
+function willCutAtProgress(map, seats, p, nextVal) {
+  if (nextVal < 0 || nextVal > 50) return false;
+  const gPos = getMainTrackGlobalIndex(p, nextVal);
+  if (SAFE.has(gPos)) return false;
+  return seats.some(o => o !== p && (map[o] || []).some(ov => ov >= 0 && ov <= 50 && getMainTrackGlobalIndex(o, ov) === gPos));
+}
+
+function getCoordForProgress(p, i, val) {
+  const rect = document.getElementById("board").getBoundingClientRect();
+  const w = rect.width, h = rect.height;
+  if (!w || !h) return { x: 0, y: 0 };
+  if (val === -1) {
+    const b = document.getElementById(p + i);
+    if (!b) return { x: w / 2, y: h / 2 };
+    const r = b.getBoundingClientRect();
+    return { x: r.left + r.width / 2 - rect.left, y: r.top + r.height * 0.66 - rect.top };
+  }
+  if (val >= FINISH_STEP) return { x: w * 0.5, y: h * 0.5 };
+  if (val >= 0 && val <= 50) {
+    const [row, col] = PATH[getMainTrackGlobalIndex(p, val)];
+    return { x: ((col + 0.5) * w) / 15, y: ((row + 0.64) * h) / 15 };
+  }
+  const [row, col] = HOME_LANE[p][Math.max(0, Math.min(4, val - HOME_LANE_START_STEP))];
+  return { x: ((col + 0.5) * w) / 15, y: ((row + 0.64) * h) / 15 };
+}
+
+function updateBottomDockLabels(d, remSec = 15) {
+  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+  const activeColor = seats[d.turn || 0];
+  const leftC = seats.includes(state.myColor) ? state.myColor : seats[0];
+  const rightC = seats.find(c => c !== leftC) || leftC;
+
+  // Only replace SVG innerHTML when color changes (huge CPU savings)
+  if (state.lastDockLeftColor !== leftC) {
+    document.getElementById("dockLeftPin").innerHTML = getCachedPinSvg(leftC);
+    state.lastDockLeftColor = leftC;
+  }
+  if (state.lastDockRightColor !== rightC) {
+    document.getElementById("dockRightPin").innerHTML = getCachedPinSvg(rightC);
+    state.lastDockRightColor = rightC;
+  }
+
+  const lHome = (d.tokens?.[leftC] || []).filter(v => v === FINISH_STEP).length;
+  const rHome = (d.tokens?.[rightC] || []).filter(v => v === FINISH_STEP).length;
+  document.getElementById("dockLeftName").textContent = `${d.players?.[leftC]?.name || COLORS[leftC].name} (${COLORS[leftC].name})`;
+  document.getElementById("dockRightName").textContent = `${d.players?.[rightC]?.name || COLORS[rightC].name} (${COLORS[rightC].name})`;
+  document.getElementById("dockLeftMeta").textContent = `${lHome}/4 • ${activeColor === leftC ? `${remSec}s` : "অপেক্ষা"}`;
+  document.getElementById("dockRightMeta").textContent = `${rHome}/4 • ${activeColor === rightC ? `${remSec}s` : "চাল"}`;
+
+  const ls = document.getElementById("dockLeftSide"), rs = document.getElementById("dockRightSide");
+  ls.classList.toggle("activeSide", activeColor === leftC && d.status === "playing");
+  ls.style.setProperty("--side-color", COLORS[leftC].color);
+  rs.classList.toggle("activeSide", activeColor === rightC && d.status === "playing");
+  rs.style.setProperty("--side-color", COLORS[rightC].color);
+}
+
+function syncBoardFromRemote(d) {
+  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+  const activeColor = seats[d.turn || 0];
+  const isMyTurn = activeColor === state.myColor && d.status === "playing";
+
+  if (d.actionId && d.actionId !== state.lastProcessedActionId) {
+    state.lastProcessedActionId = d.actionId;
+    state.lastTickSecond = -1;
+    if (d.soundEvent && !["winner","dice_land","six"].includes(d.soundEvent)) SoundFX.play(d.soundEvent);
+    if (d.soundEvent === "capture") shakeBoardFrame();
+    if (d.lastAction) {
+      document.getElementById("historyDot").style.background = COLORS[activeColor]?.color || "#38bdf8";
+      document.getElementById("historyTickerText").textContent = d.lastAction;
+    }
+  }
+  if (d.lastEmote?.id && d.lastEmote.id !== state.lastProcessedEmoteId) {
+    state.lastProcessedEmoteId = d.lastEmote.id;
+    SoundFX.play("emote");
+    const et = document.getElementById("emoteToast");
+    et.textContent = `${d.players?.[d.lastEmote.color]?.name || "খেলোয়াড়"}: ${d.lastEmote.text}`;
+    et.classList.add("show");
+    clearTimeout(window.__emTimer);
+    window.__emTimer = setTimeout(() => et.classList.remove("show"), 2000);
+  }
+
+  ["R","G","Y","B"].forEach(c => document.getElementById(`homeBox-${c}`)?.classList.toggle("activeHome", c === activeColor && d.status === "playing"));
+  updateBottomDockLabels(d);
+  document.getElementById("centerDiceStage")?.classList.toggle("canRollStage", isMyTurn && !d.hasRolled && !state.rolling);
+  if (!state.rolling) setMainCubeValue(d.dice || 1);
+
+  const valid = (isMyTurn && d.hasRolled && !state.localAnimating) ? new Set(getMovableTokens(d.tokens || {}, state.myColor, d.dice)) : new Set();
+  const prevLayer = document.getElementById("previewLayer");
+  prevLayer.innerHTML = "";
+  if (valid.size) {
+    const rect = document.getElementById("board").getBoundingClientRect();
+    valid.forEach(idx => {
+      const cur = d.tokens[state.myColor][idx];
+      const nextVal = cur === -1 ? 0 : cur + d.dice;
+      let pt = getCoordForProgress(state.myColor, idx, nextVal);
+      const mk = document.createElement("div");
+      mk.className = "destMarker" + (willCutAtProgress(d.tokens, seats, state.myColor, nextVal) ? " cutThreat" : "");
+      mk.style.left = `${pt.x}px`; mk.style.top = `${pt.y}px`;
+      mk.style.setProperty("--dest-color", COLORS[state.myColor].color);
+      prevLayer.appendChild(mk);
+    });
+  }
+
+  seats.forEach(p => {
+    for (let i = 0; i < 4; i++) {
+      const el = document.getElementById(`token-${p}-${i}`);
+      if (!el || !d.tokens?.[p] || el.classList.contains("retreatHop")) continue;
+      const pt = getCoordForProgress(p, i, d.tokens[p][i]);
+      el.style.left = `${pt.x}px`; el.style.top = `${pt.y}px`;
+      el.classList.toggle("movable", p === activeColor && valid.has(i));
+      el.classList.toggle("dimmed", isMyTurn && d.hasRolled && p === activeColor && !valid.has(i) && d.tokens[p][i] !== FINISH_STEP);
+    }
+  });
+
+  if (d.status === "finished" && d.winnerColor) handleMatchFinished(d);
+}
+
+/* ================= TURN TIMER & AUTO-PLAY ================= */
+async function updateTurnCountdownAndAutoPlay() {
+  const d = state.roomData;
+  if (!d || d.status !== "playing") return;
+  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+  const activeColor = seats[d.turn || 0];
+  const deadline = d.turnDeadline || (Date.now() + TURN_DURATION_MS);
+  const remMs = Math.max(0, deadline - Date.now());
+  const remSec = Math.ceil(remMs / 1000);
+  const deg = Math.round((remMs / TURN_DURATION_MS) * 360);
+  const ringEl = document.getElementById("diceCountdownRing");
+  if (ringEl) {
+    ringEl.style.setProperty("--ring-deg", `${deg}deg`);
+    ringEl.style.setProperty("--ring-color", COLORS[activeColor]?.color || "#fbbf24");
+  }
+  updateBottomDockLabels(d, remSec);
+  if (remSec <= 4 && remSec > 0 && remSec !== state.lastTickSecond && activeColor === state.myColor) {
+    state.lastTickSecond = remSec; SoundFX.play("tick");
+  }
+  if (remMs === 0 && (activeColor === state.myColor || (d.hostUid === state.userUid && Date.now() - deadline > 1500)) && !state.rolling && !state.localAnimating && !state.autoHandlingTurn) {
+    state.autoHandlingTurn = true;
+    try {
+      const pObj = d.players?.[activeColor] || { name: COLORS[activeColor].name, autoStrikes: 0 };
+      const strikes = (Number(pObj.autoStrikes) || 0) + 1;
+      if (strikes >= MAX_AUTO_STRIKES) {
+        const winC = seats.find(c => c !== activeColor && d.players?.[c]) || seats[0];
+        await update(ref(db, `rooms/${state.roomCode}`), {
+          status: "finished", winnerColor: winC, winnerUid: d.players?.[winC]?.uid || "",
+          lastAction: `${pObj.name} নিষ্ক্রিয় থাকায় ${d.players?.[winC]?.name || "প্রতিপক্ষ"} জয়ী!`,
+          soundEvent: "winner", actionId: `to_${Date.now()}`
+        });
+        return;
+      }
+      await update(ref(db, `rooms/${state.roomCode}/players/${activeColor}`), { autoStrikes: strikes });
+      if (!d.hasRolled) await rollDiceMultiplayer(true, activeColor);
+      const lat = state.roomData;
+      if (lat?.hasRolled && seats[lat.turn || 0] === activeColor) {
+        const legal = getMovableTokens(lat.tokens || {}, activeColor, lat.dice);
+        if (legal.length) await executeMultiplayerMove(activeColor, legal[0], lat.dice, true);
+      }
+    } finally { state.autoHandlingTurn = false; }
+  }
+}
+
+/* ================= DICE & MOVE ================= */
+async function rollDiceMultiplayer(isAuto = false, overrideColor = null) {
+  const d = state.roomData;
+  if (!d || d.status !== "playing" || state.rolling || state.localAnimating || d.hasRolled) return;
+  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+  const actor = overrideColor || state.myColor;
+  if (seats[d.turn || 0] !== actor) return;
+
+  state.rolling = true;
+  try {
+    const roll = 1 + Math.floor(Math.random() * 6);
+    await animatePhysics3DDiceRoll(roll);
+    triggerVibration(roll === 6 ? [20, 15, 25] : 12);
+
+    const streak = roll === 6 ? (Number(d.sixStreak) || 0) + 1 : 0;
+    const name = d.players?.[actor]?.name || COLORS[actor].name;
+    if (roll === 6 && streak >= 3) {
+      await update(ref(db, `rooms/${state.roomCode}`), {
+        dice: roll, sixStreak: 0, hasRolled: false, turn: ((d.turn || 0) + 1) % seats.length,
+        turnDeadline: Date.now() + TURN_DURATION_MS, lastAction: `${name}-এর টানা ৩টি ৬ — চাল বাতিল`, soundEvent: "turn_chime", actionId: `3s_${Date.now()}`
+      });
+      return;
+    }
+    const legal = getMovableTokens(d.tokens || {}, actor, roll);
+    if (!legal.length) {
+      await update(ref(db, `rooms/${state.roomCode}`), {
+        dice: roll, sixStreak: roll === 6 ? streak : 0, hasRolled: false,
+        turn: roll === 6 ? (d.turn || 0) : ((d.turn || 0) + 1) % seats.length,
+        turnDeadline: Date.now() + TURN_DURATION_MS, lastAction: `${name}: ${roll} এসেছে`, soundEvent: roll === 6 ? "six" : "turn_chime", actionId: `nm_${Date.now()}`
+      });
+      return;
+    }
+    await update(ref(db, `rooms/${state.roomCode}`), {
+      dice: roll, sixStreak: streak, hasRolled: true, turnDeadline: Date.now() + TURN_DURATION_MS,
+      lastAction: `${name}: পাশায় ${roll} উঠেছে`, soundEvent: roll === 6 ? "six" : "dice_land", actionId: `rl_${Date.now()}`
+    });
+    if (!isAuto && legal.length === 1 && actor === state.myColor) {
+      await wait(80); state.rolling = false;
+      await executeMultiplayerMove(actor, legal[0], roll, false);
+    }
+  } finally { state.rolling = false; }
+}
+
+async function onTokenClicked(p, i) {
+  const d = state.roomData;
+  if (!d || d.status !== "playing" || state.rolling || state.localAnimating || !d.hasRolled) return;
+  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+  if (seats[d.turn || 0] !== state.myColor || p !== state.myColor) return;
+  if (!canMove(d.tokens || {}, p, i, d.dice)) return;
+  await executeMultiplayerMove(p, i, d.dice, false);
+}
+
+async function executeMultiplayerMove(p, i, roll) {
+  const d = state.roomData; if (!d || state.localAnimating) return;
+  state.localAnimating = true;
+  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+  const tokensCopy = JSON.parse(JSON.stringify(d.tokens || {}));
+  const prev = tokensCopy[p][i];
+  const name = d.players?.[p]?.name || COLORS[p].name;
+  try {
+    let soundEvent = "turn_chime", actionText = `${name} চাল দিয়েছেন`, didCapture = false;
+    if (prev === -1) {
+      tokensCopy[p][i] = 0;
+      const pt = getCoordForProgress(p, i, 0);
+      spawnBurstAt(pt.x, pt.y, COLORS[p].color, 8);
+      soundEvent = "token_out"; SoundFX.play("token_out");
+    } else {
+      for (let s = 1; s <= roll; s++) {
+        tokensCopy[p][i] += 1;
+        const pt = getCoordForProgress(p, i, tokensCopy[p][i]);
+        const el = document.getElementById(`token-${p}-${i}`);
+        if (el) { el.style.left = `${pt.x}px`; el.style.top = `${pt.y}px`; el.classList.add("hop"); }
+        SoundFX.play("token_move");
+        await wait(38);
+        if (el) el.classList.remove("hop");
+      }
+    }
+    const after = tokensCopy[p][i];
+    if (after >= 0 && after <= 50 && !SAFE.has(getMainTrackGlobalIndex(p, after))) {
+      const gPos = getMainTrackGlobalIndex(p, after);
+      seats.forEach(o => {
+        if (o === p) return;
+        for (let j = 0; j < 4; j++) {
+          const ov = tokensCopy[o][j];
+          if (ov >= 0 && ov <= 50 && getMainTrackGlobalIndex(o, ov) === gPos) {
+            tokensCopy[o][j] = -1; didCapture = true;
+          }
+        }
+      });
+      if (didCapture) { soundEvent = "capture"; actionText = `${name} প্রতিপক্ষের গুটি কেটেছেন!`; SoundFX.play("capture"); shakeBoardFrame(); }
+    }
+    const isWin = tokensCopy[p].every(v => v === FINISH_STEP);
+    if (isWin) {
+      const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
+      await update(ref(db, `rooms/${state.roomCode}`), {
+        tokens: tokensCopy, hasRolled: false, status: "finished", winnerColor: p,
+        winnerUid: d.players?.[p]?.uid || state.userUid, prizePool: econ.winnerPrize,
+        lastAction: `🏆 ${name} বিজয়ী হয়েছেন!`, soundEvent: "winner", actionId: `win_${Date.now()}`
+      });
+      return;
+    }
+    const bonus = roll === 6 || didCapture || after === FINISH_STEP;
+    await update(ref(db, `rooms/${state.roomCode}`), {
+      tokens: tokensCopy, hasRolled: false, sixStreak: bonus ? (d.sixStreak || 0) : 0,
+      turn: bonus ? (d.turn || 0) : ((d.turn || 0) + 1) % seats.length,
+      turnDeadline: Date.now() + TURN_DURATION_MS, lastAction: actionText, soundEvent, actionId: `mv_${Date.now()}`
+    });
+  } finally { state.localAnimating = false; }
+}
+
+/* ================= MATCH FINISH & HISTORY ================= */
+async function finishAndReturnLobby(codeToClear, autoRematch = false) {
+  if (state.winnerCelebrationInterval) clearInterval(state.winnerCelebrationInterval);
+  document.getElementById("winnerModal").classList.remove("show");
+  document.getElementById("confettiLayer").innerHTML = "";
+  try { localStorage.removeItem(STORAGE_KEYS.ACTIVE_ROOM); } catch (_) {}
+  if (codeToClear) try { await remove(ref(db, `rooms/${codeToClear}`)); } catch (_) {}
+  cleanupRoomListeners();
+  document.getElementById("gameApp").style.display = "none";
+  document.getElementById("startScreen").style.display = "flex";
+  state.roomCode = ""; state.roomData = null; updateLobbyUI();
+  if (autoRematch) createMultiplayerRoom();
+}
+
+async function handleMatchFinished(d) {
+  if (state.winnerHandledForRoom === d.code) return;
+  state.winnerHandledForRoom = d.code;
+  const winC = d.winnerColor;
+  const winP = d.players?.[winC] || { name: COLORS[winC].name, uid: "" };
+  const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
+  const isMe = winC === state.myColor;
+
+  if (isMe && state.rewardCreditedForRoom !== d.code) {
+    state.rewardCreditedForRoom = d.code;
+    state.wallet += econ.winnerPrize; saveWalletLocal();
+    await updateRemoteUserBalance(state.userUid, econ.winnerPrize, `match_win_${d.code}`);
+    postToMyProfit({ type: "MY_PROFIT_REWARD_BALANCE", amount: econ.winnerPrize, newBalance: state.wallet, roomCode: d.code, uid: state.userUid });
+  }
+  saveMatchHistory({
+    code: d.code, stake: econ.stake, prize: econ.winnerPrize,
+    winnerName: winP.name, isWin: isMe, date: new Date().toLocaleDateString("bn-BD")
+  });
+
+  document.getElementById("winHeading").textContent = `🏆 ${winP.name} বিজয়ী!`;
+  document.getElementById("winSubtext").textContent = isMe ? `অভিনন্দন! ফি বাদে ${formatTk(econ.winnerPrize)} ব্যালেন্সে যুক্ত হয়েছে` : `${winP.name} এই ম্যাচ জিতেছেন`;
+  document.getElementById("winnerPrizeAmt").textContent = formatTk(econ.winnerPrize);
+  document.getElementById("winnerFeeBreakdownText").textContent = `মোট পুল: ${formatTk(econ.grossPool)} • ফি (${econ.feePct}%): ${formatTk(econ.adminFeeAmount)}`;
+  document.getElementById("winnerModal").classList.add("show");
+  SoundFX.play("winner"); launchConfetti(WINNER_CELEBRATION_MS);
+
+  const t0 = Date.now();
+  state.winnerCelebrationInterval = setInterval(async () => {
+    const rem = Math.max(0, WINNER_CELEBRATION_MS - (Date.now() - t0));
+    document.getElementById("winnerTimerBarFill").style.width = `${(rem / WINNER_CELEBRATION_MS) * 100}%`;
+    document.getElementById("winnerCountdownText").textContent = `${Math.ceil(rem / 1000)} সেকেন্ডে লবিতে ফিরবে...`;
+    if (rem <= 0) await finishAndReturnLobby(d.code, false);
+  }, 400);
+}
+
+/* ================= EVENTS & INIT ================= */
+function syncGearButtons() {
+  document.getElementById("gearMusicToggle").textContent = state.music ? "চালু" : "বন্ধ";
+  document.getElementById("gearMusicToggle").classList.toggle("off", !state.music);
+  document.getElementById("gearSoundToggle").textContent = state.sound ? "চালু" : "বন্ধ";
+  document.getElementById("gearSoundToggle").classList.toggle("off", !state.sound);
+  document.getElementById("gearVibToggle").textContent = state.vibration ? "চালু" : "বন্ধ";
+  document.getElementById("gearVibToggle").classList.toggle("off", !state.vibration);
+  const pct = Math.round(state.volume * 100);
+  document.getElementById("soundVolumeSlider").value = String(pct);
+  document.getElementById("volumePercentLabel").textContent = `${pct}%`;
+}
+
+function bindEvents() {
+  document.querySelectorAll("#betGrid .betBtn").forEach(b => b.addEventListener("click", () => {
+    SoundFX.play("click");
+    document.querySelectorAll("#betGrid .betBtn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    document.getElementById("customBetInput").value = "";
+    state.betAmount = parseInt(b.dataset.bet, 10) || 100;
+    updateLobbyUI();
+  }));
+  document.getElementById("customBetInput").addEventListener("input", e => {
+    const v = parseInt(e.target.value, 10);
+    if (!Number.isNaN(v) && v > 0) { state.betAmount = v; updateLobbyUI(); }
+  });
+  document.querySelectorAll("#playerCountRow .pCountBtn").forEach(b => b.addEventListener("click", () => {
+    SoundFX.play("click");
+    document.querySelectorAll("#playerCountRow .pCountBtn").forEach(x => x.classList.remove("active"));
+    b.classList.add("active");
+    state.playerCount = parseInt(b.dataset.count, 10) || 2;
+    updateLobbyUI();
+  }));
+
+  document.getElementById("createRoomBtn").addEventListener("click", () => createMultiplayerRoom());
+  document.getElementById("joinRoomBtn").addEventListener("click", () => joinMultiplayerRoom());
+  document.getElementById("copyRoomCodeBtn").addEventListener("click", () => copyTextSafe(state.roomCode, "📋 রুম কোড কপি হয়েছে"));
+  document.getElementById("bannerRoomPill").addEventListener("click", () => copyTextSafe(state.roomCode, "📋 রুম কোড কপি হয়েছে"));
+  document.getElementById("shareRoomCodeBtn").addEventListener("click", () => {
+    const msg = `🎲 REAL LUDO 3D\nরুম কোড: ${state.roomCode}\nএন্ট্রি: ${formatTk(state.betAmount)}`;
+    if (navigator.share) navigator.share({ title: "REAL LUDO", text: msg }).catch(() => copyTextSafe(msg, "📋 কপি হয়েছে"));
+    else copyTextSafe(msg, "📋 কপি হয়েছে");
+  });
+  document.getElementById("cancelRoomBtn").addEventListener("click", async () => {
+    if (state.roomData?.hostUid === state.userUid) await handleRoomExpired(state.roomCode, state.roomData);
+    try { localStorage.removeItem(STORAGE_KEYS.ACTIVE_ROOM); } catch (_) {}
+    cleanupRoomListeners();
+    document.getElementById("matchOverlay").classList.remove("show");
+    state.roomCode = "";
+  });
+
+  document.getElementById("centerDiceStage").addEventListener("click", () => rollDiceMultiplayer(false));
+  document.querySelectorAll("#quickActionStrip .emoteBtn").forEach(b => b.addEventListener("click", async () => {
+    if (state.roomCode) await update(ref(db, `rooms/${state.roomCode}`), { lastEmote: { id: `e_${Date.now()}`, color: state.myColor, text: b.dataset.emote } }).catch(() => {});
+  }));
+
+  document.getElementById("openGearSettingsBtn").addEventListener("click", () => { syncGearButtons(); document.getElementById("gearSettingsModal").classList.add("show"); });
+  document.getElementById("openLobbySettingsBtn").addEventListener("click", () => { syncGearButtons(); document.getElementById("gearSettingsModal").classList.add("show"); });
+  document.getElementById("closeGearSettingsBtn").addEventListener("click", () => document.getElementById("gearSettingsModal").classList.remove("show"));
+  document.getElementById("themeSelect").addEventListener("change", e => applyTheme(e.target.value));
+  document.getElementById("gearMusicToggle").addEventListener("click", () => { state.music = !state.music; localStorage.setItem(STORAGE_KEYS.MUSIC, state.music ? "1" : "0"); SoundFX.syncBackgroundMusic(); syncGearButtons(); });
+  document.getElementById("gearSoundToggle").addEventListener("click", () => { state.sound = !state.sound; localStorage.setItem(STORAGE_KEYS.SOUND, state.sound ? "1" : "0"); syncGearButtons(); });
+  document.getElementById("gearVibToggle").addEventListener("click", () => { state.vibration = !state.vibration; localStorage.setItem(STORAGE_KEYS.VIB, state.vibration ? "1" : "0"); syncGearButtons(); });
+  document.getElementById("soundVolumeSlider").addEventListener("input", e => { state.volume = (parseInt(e.target.value,10)||0)/100; localStorage.setItem(STORAGE_KEYS.VOLUME, String(state.volume)); syncGearButtons(); });
+
+  document.getElementById("openHistoryBtn").addEventListener("click", () => { renderMatchHistory(); document.getElementById("historyModal").classList.add("show"); });
+  document.getElementById("closeHistoryBtn").addEventListener("click", () => document.getElementById("historyModal").classList.remove("show"));
+  document.getElementById("openDepositModalBtn").addEventListener("click", () => document.getElementById("depositModal").classList.add("show"));
+  document.getElementById("closeDepositModalBtn").addEventListener("click", () => document.getElementById("depositModal").classList.remove("show"));
+  document.getElementById("goMyProfitDepositBtn").addEventListener("click", () => postToMyProfit({ type: "MY_PROFIT_OPEN_DEPOSIT", requiredAmount: state.betAmount, currentBalance: state.wallet, uid: state.userUid }));
+
+  document.getElementById("leaveMatchBtn").addEventListener("click", () => document.getElementById("leaveModal").classList.add("show"));
+  document.getElementById("cancelLeaveBtn").addEventListener("click", () => document.getElementById("leaveModal").classList.remove("show"));
+  document.getElementById("confirmLeaveBtn").addEventListener("click", async () => {
+    document.getElementById("leaveModal").classList.remove("show");
+    const d = state.roomData;
+    if (d && d.status === "playing") {
+      const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
+      const winC = seats.find(c => c !== state.myColor && d.players?.[c]) || seats[0];
+      await update(ref(db, `rooms/${state.roomCode}`), {
+        status: "finished", winnerColor: winC, winnerUid: d.players?.[winC]?.uid || "",
+        lastAction: `প্রতিপক্ষ বের হয়ে যাওয়ায় বিজয়ী নির্ধারিত`, soundEvent: "winner", actionId: `lv_${Date.now()}`
+      }).catch(() => {});
+    }
+    await finishAndReturnLobby("", false);
+  });
+
+  document.getElementById("winRematchBtn").addEventListener("click", () => finishAndReturnLobby(state.roomCode, true));
+  document.getElementById("winPlayAgainBtn").addEventListener("click", () => finishAndReturnLobby(state.roomCode, false));
+  window.addEventListener("pagehide", () => SoundFX.stopAllMusic());
+}
+
+(function init() {
+  state.userUid = getOrCreateUid();
+  try {
+    const w = localStorage.getItem(STORAGE_KEYS.WALLET); if (w) state.wallet = Math.max(0, Number(w));
+    const n = localStorage.getItem(STORAGE_KEYS.NAME); if (n) state.username = n;
+    if (localStorage.getItem(STORAGE_KEYS.SOUND) === "0") state.sound = false;
+    if (localStorage.getItem(STORAGE_KEYS.MUSIC) === "0") state.music = false;
+    if (localStorage.getItem(STORAGE_KEYS.VIB) === "0") state.vibration = false;
+    const v = localStorage.getItem(STORAGE_KEYS.VOLUME); if (v) state.volume = Math.max(0, Math.min(1, Number(v)));
+    applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "default");
+  } catch (_) {}
+
+  document.getElementById("usernameInput").value = state.username === "খেলোয়াড়" ? "" : state.username;
+  syncFirebaseConfigAndConnection();
+  updateLobbyUI();
+  bindEvents();
+
+  // Auto-reconnect if player accidentally refreshed or lost network during a match
+  try {
+    const active = localStorage.getItem(STORAGE_KEYS.ACTIVE_ROOM);
+    if (active) {
+      get(ref(db, `rooms/${active}`)).then(snap => {
+        if (snap.exists() && snap.val().status !== "finished") {
+          state.roomCode = active;
+          subscribeToRoom(active);
+          showToast("🔄 চলমান ম্যাচে রিকানেক্ট করা হয়েছে");
+        } else {
+          localStorage.removeItem(STORAGE_KEYS.ACTIVE_ROOM);
+        }
+      }).catch(() => {});
+    }
+  } catch (_) {}
+})();
+</script>
+</body>
+</html>
