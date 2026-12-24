@@ -288,8 +288,8 @@ button{cursor:pointer;touch-action:manipulation;}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// আপনার Render / Node সার্ভার URL (যেমন: "https://my-ludo-server.onrender.com")
-const API_BASE = "https://YOUR-RENDER-SERVER.onrender.com";
+// আপনার Render সার্ভার URL (আপডেট করা)
+const API_BASE = "https://ludo-server-code-1.onrender.com";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCGP6axRK-o-AX6AKrw69BmxZEkR4ULObI",
@@ -386,7 +386,8 @@ function applyTheme(t) {
 }
 
 async function apiCall(path, body) {
-  const res = await fetch(`${API_BASE}${path}`, {
+  const base = API_BASE.replace(/\/+$/, "");
+  const res = await fetch(`${base}${path}`, {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify(body)
