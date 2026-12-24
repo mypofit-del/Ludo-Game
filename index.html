@@ -5,41 +5,152 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0,maximum-scale=1.0,user-scalable=no,viewport-fit=cover">
 <meta name="theme-color" content="#091536">
 <title>REAL LUDO • My Profit Royal 3D Lite (Synced)</title>
+
 <style>
 :root{
-  --red:#ef233c; --red-dark:#9b0f22; --red-light:#ff8fa3;
-  --green:#10b981; --green-dark:#047857; --green-light:#6ee7b7;
-  --yellow:#facc15; --yellow-dark:#a16207; --yellow-light:#fef08a;
-  --blue:#0284c7; --blue-dark:#075985; --blue-light:#7dd3fc;
-  --bg-1:#142d6e; --bg-2:#091435; --bg-3:#040817;
-  --glass:#08122cf2; --glass-border:#ffffff24;
-  --grid:#94a3b8; --text:#f8fafc; --muted:#a5b4fc;
+  --red:#ef233c;
+  --red-dark:#9b0f22;
+  --red-light:#ff8fa3;
+
+  --green:#10b981;
+  --green-dark:#047857;
+  --green-light:#6ee7b7;
+
+  --yellow:#facc15;
+  --yellow-dark:#a16207;
+  --yellow-light:#fef08a;
+
+  --blue:#0284c7;
+  --blue-dark:#075985;
+  --blue-light:#7dd3fc;
+
+  --bg-1:#142d6e;
+  --bg-2:#091435;
+  --bg-3:#040817;
+  --glass:#08122cf2;
+  --glass-border:#ffffff24;
+  --grid:#94a3b8;
+  --text:#f8fafc;
+  --muted:#a5b4fc;
 }
-*{ margin:0; padding:0; box-sizing:border-box; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
-html,body{ width:100%; height:100dvh; overflow:hidden; overscroll-behavior:none; background:radial-gradient(circle at 50% 35%,var(--bg-1) 0%,var(--bg-2) 60%,var(--bg-3) 100%); color:var(--text); font-family:system-ui,-apple-system,Segoe UI,Roboto,"Hind Siliguri",sans-serif; touch-action:manipulation; }
-body.theme-emerald{ --bg-1:#065f46; --bg-2:#022c22; --bg-3:#011612; }
-body.theme-royal{ --bg-1:#4c1d95; --bg-2:#1e1b4b; --bg-3:#09061a; }
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  user-select:none;
+  -webkit-user-select:none;
+  -webkit-tap-highlight-color:transparent;
+}
+
+html,body{
+  width:100%;
+  height:100dvh;
+  overflow:hidden;
+  overscroll-behavior:none;
+  background:radial-gradient(circle at 50% 35%,var(--bg-1) 0%,var(--bg-2) 60%,var(--bg-3) 100%);
+  color:var(--text);
+  font-family:system-ui,-apple-system,Segoe UI,Roboto,"Hind Siliguri",sans-serif;
+  touch-action:manipulation;
+}
+
+body.theme-emerald{
+  --bg-1:#065f46;
+  --bg-2:#022c22;
+  --bg-3:#011612;
+}
+body.theme-royal{
+  --bg-1:#4c1d95;
+  --bg-2:#1e1b4b;
+  --bg-3:#09061a;
+}
+
 button,input,select{ font-family:inherit; }
 button{ cursor:pointer; touch-action:manipulation; }
-.app{ position:relative; width:100%; height:100dvh; max-width:600px; margin:0 auto; display:flex; flex-direction:column; justify-content:space-between; padding:calc(clamp(4px,1svh,8px) + env(safe-area-inset-top)) clamp(6px,2vw,12px) calc(clamp(4px,1svh,9px) + env(safe-area-inset-bottom)); gap:clamp(4px,0.8svh,7px); z-index:2; }
-.topBar{ min-height:clamp(36px,5.2svh,44px); display:flex; align-items:center; justify-content:space-between; gap:6px; padding:4px clamp(6px,1.6vw,10px); border-radius:12px; background:var(--glass); border:1px solid var(--glass-border); box-shadow:0 4px 12px #0008; z-index:30; flex-shrink:0; }
+
+.app{
+  position:relative;
+  width:100%;
+  height:100dvh;
+  max-width:600px;
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  padding:calc(clamp(4px,1svh,8px) + env(safe-area-inset-top)) clamp(6px,2vw,12px) calc(clamp(4px,1svh,9px) + env(safe-area-inset-bottom));
+  gap:clamp(4px,0.8svh,7px);
+  z-index:2;
+}
+
+.topBar{
+  min-height:clamp(36px,5.2svh,44px);
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:6px;
+  padding:4px clamp(6px,1.6vw,10px);
+  border-radius:12px;
+  background:var(--glass);
+  border:1px solid var(--glass-border);
+  box-shadow:0 4px 12px #0008;
+  z-index:30;
+  flex-shrink:0;
+}
+
 .brand{ display:flex; align-items:center; gap:5px; flex-shrink:0; }
-.appIconBadge{ width:24px; height:24px; border-radius:7px; background:linear-gradient(135deg,#fbbf24,#d97706); color:#081020; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:900; }
+.appIconBadge{
+  width:24px; height:24px; border-radius:7px;
+  background:linear-gradient(135deg,#fbbf24,#d97706);
+  color:#081020; display:flex; align-items:center; justify-content:center;
+  font-size:12px; font-weight:900;
+}
 .logo{ font-size:clamp(10.5px,2.7vw,13.5px); font-weight:900; letter-spacing:.2px; white-space:nowrap; }
 .logo span{ color:#fbbf24; }
-.roomStakePill{ display:flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px; background:#0f214a; border:1px solid #fde04744; font-size:clamp(9px,2.2vw,10.5px); font-weight:800; cursor:pointer; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+
+.roomStakePill{
+  display:flex; align-items:center; gap:4px; padding:3px 9px; border-radius:999px;
+  background:#0f214a; border:1px solid #fde04744; font-size:clamp(9px,2.2vw,10.5px);
+  font-weight:800; cursor:pointer; min-width:0; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;
+}
 .roomStakePill b{ color:#fde047; }
+
 .topActions{ display:flex; align-items:center; gap:5px; flex-shrink:0; }
-.connPill{ font-size:9px; font-weight:900; padding:3px 7px; border-radius:999px; background:#064e3b; color:#6ee7b7; border:1px solid #10b98166; }
+.connPill{
+  font-size:9px; font-weight:900; padding:3px 7px; border-radius:999px;
+  background:#064e3b; color:#6ee7b7; border:1px solid #10b98166;
+}
 .connPill.offline{ background:#4c0519; color:#fda4af; border-color:#f43f5e88; }
-.gearBtn,.toolBtn{ width:29px; height:29px; border-radius:8px; border:1px solid #fde04755; background:#112247; color:#fde047; font-size:13px; display:inline-flex; align-items:center; justify-content:center; }
+
+.gearBtn,.toolBtn{
+  width:29px; height:29px; border-radius:8px; border:1px solid #fde04755;
+  background:#112247; color:#fde047; font-size:13px;
+  display:inline-flex; align-items:center; justify-content:center;
+}
 .toolBtn{ border-color:#ffffff24; color:#fff; font-size:12px; }
+
 .boardStage{ flex:1; min-height:0; width:100%; display:flex; align-items:center; justify-content:center; }
-.boardBoundaryWrap{ position:relative; width:min(100%,calc(100dvh - clamp(164px,26.5svh,214px))); max-width:490px; aspect-ratio:1/1; padding:3px; border-radius:18px; background:linear-gradient(135deg,#fde047,#38bdf8,#10b981,#f59e0b); box-shadow:0 10px 28px #000c; display:flex; align-items:center; justify-content:center; }
-.boardFrame{ position:relative; width:100%; height:100%; padding:4px; border-radius:15px; background:#091536; display:flex; align-items:center; justify-content:center; }
+.boardBoundaryWrap{
+  position:relative; width:min(100%,calc(100dvh - clamp(148px,24.5svh,196px)));
+  max-width:490px; aspect-ratio:1/1; padding:3px; border-radius:18px;
+  background:linear-gradient(135deg,#fde047,#38bdf8,#10b981,#f59e0b);
+  box-shadow:0 10px 28px #000c; display:flex; align-items:center; justify-content:center;
+}
+.boardFrame{
+  position:relative; width:100%; height:100%; padding:4px; border-radius:15px;
+  background:#091536; display:flex; align-items:center; justify-content:center;
+}
 .boardFrame.shakeBoard{ animation:boardShake .26s ease-out both; }
-@keyframes boardShake{ 0%,100%{ transform:translate3d(0,0,0); } 25%{ transform:translate3d(-3px,1px,0); } 50%{ transform:translate3d(3px,-1px,0); } 75%{ transform:translate3d(-2px,1px,0); } }
-.board{ position:relative; width:100%; height:100%; background:#f8fafc; border-radius:11px; overflow:hidden; display:grid; grid-template-columns:repeat(15,1fr); grid-template-rows:repeat(15,1fr); }
+@keyframes boardShake{
+  0%,100%{ transform:translate3d(0,0,0); }
+  25%{ transform:translate3d(-3px,1px,0); }
+  50%{ transform:translate3d(3px,-1px,0); }
+  75%{ transform:translate3d(-2px,1px,0); }
+}
+
+.board{
+  position:relative; width:100%; height:100%; background:#f8fafc; border-radius:11px;
+  overflow:hidden; display:grid; grid-template-columns:repeat(15,1fr); grid-template-rows:repeat(15,1fr);
+}
 .cell{ position:relative; border:0.5px solid var(--grid); background:#ffffff; display:flex; align-items:center; justify-content:center; }
 .starCell{ background:#eef2f6; }
 .starSvg{ width:66%; height:66%; }
@@ -52,44 +163,84 @@ button{ cursor:pointer; touch-action:manipulation; }
 .lane.green{ background:linear-gradient(145deg,var(--green-light),var(--green)); }
 .lane.yellow{ background:linear-gradient(145deg,var(--yellow-light),var(--yellow)); }
 .lane.blue{ background:linear-gradient(145deg,var(--blue-light),var(--blue)); }
+
 .home{ position:absolute; width:40%; height:40%; padding:6%; z-index:4; }
 .home.red{ left:0; top:0; background:linear-gradient(145deg,var(--red),var(--red-dark)); }
 .home.green{ right:0; top:0; background:linear-gradient(145deg,var(--green),var(--green-dark)); }
 .home.blue{ left:0; bottom:0; background:linear-gradient(145deg,var(--blue),var(--blue-dark)); }
 .home.yellow{ right:0; bottom:0; background:linear-gradient(145deg,var(--yellow),var(--yellow-dark)); }
 .home.activeHome{ box-shadow:inset 0 0 0 3px #fde047; }
-.homeInner{ width:100%; height:100%; background:#ffffff; border-radius:11px; padding:13%; display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:14%; }
+.homeInner{
+  width:100%; height:100%; background:#ffffff; border-radius:11px; padding:13%;
+  display:grid; grid-template-columns:1fr 1fr; grid-template-rows:1fr 1fr; gap:14%;
+}
 .base{ border-radius:50%; position:relative; box-shadow:inset 0 3px 6px #0006; }
 .base.red{ background:radial-gradient(circle at 35% 30%,var(--red-light),var(--red-dark)); }
 .base.green{ background:radial-gradient(circle at 35% 30%,var(--green-light),var(--green-dark)); }
 .base.yellow{ background:radial-gradient(circle at 35% 30%,var(--yellow-light),var(--yellow-dark)); }
 .base.blue{ background:radial-gradient(circle at 35% 30%,var(--blue-light),var(--blue-dark)); }
-.center{ position:absolute; left:40%; top:40%; width:20%; height:20%; z-index:3; background:conic-gradient(from -45deg,var(--green) 0deg 90deg,var(--yellow) 90deg 180deg,var(--blue) 180deg 270deg,var(--red) 270deg 360deg); }
-.center:after{ content:"👑"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); width:44%; height:44%; border-radius:50%; background:#ffffff; display:flex; align-items:center; justify-content:center; font-size:clamp(8px,2.5vw,16px); box-shadow:0 2px 6px #0006; }
+
+.center{
+  position:absolute; left:40%; top:40%; width:20%; height:20%; z-index:3;
+  background:conic-gradient(from -45deg,var(--green) 0deg 90deg,var(--yellow) 90deg 180deg,var(--blue) 180deg 270deg,var(--red) 270deg 360deg);
+}
+.center:after{
+  content:"👑"; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+  width:44%; height:44%; border-radius:50%; background:#ffffff;
+  display:flex; align-items:center; justify-content:center; font-size:clamp(8px,2.5vw,16px); box-shadow:0 2px 6px #0006;
+}
+
 .previewLayer{ position:absolute; inset:0; pointer-events:none; z-index:16; }
-.destMarker{ position:absolute; width:4.4%; height:4.4%; border-radius:50%; transform:translate3d(-50%,-50%,0); border:2px solid #ffffff; background:var(--dest-color,#38bdf8); animation:destPulse .65s ease-in-out infinite alternate; }
+.destMarker{
+  position:absolute; width:4.4%; height:4.4%; border-radius:50%;
+  transform:translate3d(-50%,-50%,0); border:2px solid #ffffff;
+  background:var(--dest-color,#38bdf8); animation:destPulse .65s ease-in-out infinite alternate;
+}
 .destMarker.cutThreat{ background:#ff1744; border-color:#fde047; }
-@keyframes destPulse{ 0%{ transform:translate3d(-50%,-50%,0) scale(.86); opacity:.8; } 100%{ transform:translate3d(-50%,-50%,0) scale(1.14); opacity:1; } }
-.token{ position:absolute; width:6.3%; height:7.9%; z-index:22; transform:translate3d(-50%,-92%,0); transform-origin:50% 92%; display:flex; align-items:center; justify-content:center; transition:left .06s ease-out,top .06s ease-out,transform .07s ease; }
+@keyframes destPulse{
+  0%{ transform:translate3d(-50%,-50%,0) scale(.86); opacity:.8; }
+  100%{ transform:translate3d(-50%,-50%,0) scale(1.14); opacity:1; }
+}
+
+.token{
+  position:absolute; width:6.3%; height:7.9%; z-index:22;
+  transform:translate3d(-50%,-92%,0); transform-origin:50% 92%;
+  display:flex; align-items:center; justify-content:center;
+  transition:left .06s ease-out,top .06s ease-out,transform .07s ease;
+}
 .token svg{ width:100%; height:100%; display:block; overflow:visible; }
 .token.dimmed{ opacity:.4; }
 .token.movable{ z-index:38; animation:pinBounce .45s ease-in-out infinite alternate; cursor:pointer; }
 .token.hop{ transform:translate3d(-50%,-124%,0) scale(1.2) !important; z-index:48; }
-@keyframes pinBounce{ 0%{ transform:translate3d(-50%,-92%,0) scale(1.04); } 100%{ transform:translate3d(-50%,-106%,0) scale(1.18); } }
+.token.retreatHop{ transform:translate3d(-50%,-135%,0) scale(.88) rotate(-14deg) !important; z-index:52; opacity:.85; }
+@keyframes pinBounce{
+  0%{ transform:translate3d(-50%,-92%,0) scale(1.04); }
+  100%{ transform:translate3d(-50%,-106%,0) scale(1.18); }
+}
+
 .fxLayer{ position:absolute; inset:0; pointer-events:none; z-index:60; overflow:hidden; }
 .particle{ position:absolute; width:7px; height:7px; border-radius:50%; transform:translate(-50%,-50%); animation:burst .4s ease-out forwards; }
-@keyframes burst{ 0%{ opacity:1; transform:translate(-50%,-50%) scale(1); } 100%{ opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2); } }
+@keyframes burst{
+  0%{ opacity:1; transform:translate(-50%,-50%) scale(1); }
+  100%{ opacity:0; transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2); }
+}
 .confettiLayer{ position:fixed; inset:0; pointer-events:none; z-index:360; overflow:hidden; }
 .confettiPiece{ position:absolute; top:-16px; border-radius:2px; animation:confettiFall var(--dur,2.8s) linear forwards; }
-@keyframes confettiFall{ 0%{ transform:translate3d(0,-10px,0) rotate(0deg); opacity:1; } 100%{ transform:translate3d(var(--drift,30px),102vh,0) rotate(var(--rot,360deg)); opacity:0; } }
+@keyframes confettiFall{
+  0%{ transform:translate3d(0,-10px,0) rotate(0deg); opacity:1; }
+  100%{ transform:translate3d(var(--drift,30px),102vh,0) rotate(var(--rot,360deg)); opacity:0; }
+}
+
 .bottomDockArea{ display:flex; flex-direction:column; gap:4px; z-index:25; flex-shrink:0; }
-.seatStrip{ display:flex; align-items:center; gap:5px; overflow-x:auto; padding:2px 2px 0; scrollbar-width:none; }
-.seatStrip::-webkit-scrollbar{ display:none; }
-.seatChip{ display:inline-flex; align-items:center; gap:5px; padding:3px 8px; border-radius:999px; background:#071229; border:1px solid #ffffff1e; font-size:9.5px; font-weight:800; white-space:nowrap; flex-shrink:0; }
-.seatChip.active{ border-color:#fde047; background:#152b5c; color:#fde047; }
-.seatDot{ width:8px; height:8px; border-radius:50%; }
-.videoDiceDock{ position:relative; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px; padding:6px 8px; border-radius:14px; background:linear-gradient(180deg,#122963,#071333); border:1.5px solid #fbbf2466; box-shadow:0 6px 16px #000a; }
-.dockPlayerSide{ display:flex; align-items:center; gap:5px; min-width:0; padding:4px 6px; border-radius:10px; background:#ffffff0c; border:1.5px solid #ffffff1a; }
+.videoDiceDock{
+  position:relative; display:grid; grid-template-columns:1fr auto 1fr; align-items:center; gap:6px;
+  padding:6px 8px; border-radius:14px; background:linear-gradient(180deg,#122963,#071333);
+  border:1.5px solid #fbbf2466; box-shadow:0 6px 16px #000a;
+}
+.dockPlayerSide{
+  display:flex; align-items:center; gap:5px; min-width:0; padding:4px 6px;
+  border-radius:10px; background:#ffffff0c; border:1.5px solid #ffffff1a;
+}
 .dockPlayerSide.rightSide{ flex-direction:row-reverse; text-align:right; }
 .dockPlayerSide.activeSide{ border-color:var(--side-color,#fde047); background:#ffffff1a; }
 .dockSeatPin{ width:18px; height:22px; flex-shrink:0; }
@@ -97,13 +248,31 @@ button{ cursor:pointer; touch-action:manipulation; }
 .dockPlayerInfo{ min-width:0; flex:1; }
 .dockPlayerName{ font-size:clamp(9.5px,2.4vw,11.5px); font-weight:900; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; color:#f8fafc; }
 .dockPlayerMeta{ font-size:clamp(8px,2vw,9.5px); font-weight:800; color:#fde047; margin-top:1px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.centerDiceStage{ position:relative; width:clamp(56px,13.5vw,70px); height:clamp(56px,13.5vw,70px); display:flex; align-items:center; justify-content:center; cursor:pointer; }
-.diceCountdownRing{ position:absolute; inset:0; border-radius:16px; background:conic-gradient(var(--ring-color,#fbbf24) var(--ring-deg,360deg), #ffffff1c var(--ring-deg,360deg)); -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0); -webkit-mask-composite:xor; mask-composite:exclude; padding:2.5px; pointer-events:none; }
-.centerDiceInnerBox{ position:relative; width:86%; height:86%; border-radius:14px; background:radial-gradient(circle at 50% 35%,#1e3a8a,#050c20); border:1.5px solid #ffffff38; display:flex; align-items:center; justify-content:center; perspective:520px; }
+
+.centerDiceStage{
+  position:relative; width:clamp(56px,13.5vw,70px); height:clamp(56px,13.5vw,70px);
+  display:flex; align-items:center; justify-content:center; cursor:pointer;
+}
+.diceCountdownRing{
+  position:absolute; inset:0; border-radius:16px;
+  background:conic-gradient(var(--ring-color,#fbbf24) var(--ring-deg,360deg), #ffffff1c var(--ring-deg,360deg));
+  -webkit-mask:linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite:xor; mask-composite:exclude; padding:2.5px; pointer-events:none;
+}
+.centerDiceInnerBox{
+  position:relative; width:86%; height:86%; border-radius:14px;
+  background:radial-gradient(circle at 50% 35%,#1e3a8a,#050c20); border:1.5px solid #ffffff38;
+  display:flex; align-items:center; justify-content:center; perspective:520px;
+}
 .diceBoardShadow{ position:absolute; bottom:5px; width:60%; height:8px; border-radius:50%; background:#0009; pointer-events:none; }
 .centerDiceStage.canRollStage .centerDiceInnerBox{ border-color:#fde047; box-shadow:0 0 12px #fde04799; }
+
 .cube3d{ position:relative; width:clamp(30px,7.4vw,40px); height:clamp(30px,7.4vw,40px); transform-style:preserve-3d; }
-.cubeFace{ position:absolute; inset:0; border-radius:7px; background:linear-gradient(145deg,#ffffff,#e2e8f0); border:1.2px solid #cbd5e1; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr); padding:3px; gap:1px; backface-visibility:hidden; }
+.cubeFace{
+  position:absolute; inset:0; border-radius:7px; background:linear-gradient(145deg,#ffffff,#e2e8f0);
+  border:1.2px solid #cbd5e1; display:grid; grid-template-columns:repeat(3,1fr); grid-template-rows:repeat(3,1fr);
+  padding:3px; gap:1px; backface-visibility:hidden;
+}
 .cubeFace.f1{ transform:rotateY(0deg) translateZ(16px); }
 .cubeFace.f6{ transform:rotateY(180deg) translateZ(16px); }
 .cubeFace.f2{ transform:rotateY(90deg) translateZ(16px); }
@@ -120,57 +289,108 @@ button{ cursor:pointer; touch-action:manipulation; }
 }
 .cPip{ width:clamp(5px,1.25vw,6.6px); height:clamp(5px,1.25vw,6.6px); border-radius:50%; align-self:center; justify-self:center; background:#1e293b; }
 .cPip.redDot{ background:#dc2626; width:clamp(6px,1.45vw,7.8px); height:clamp(6px,1.45vw,7.8px); }
-.bottomStatusBar{ display:flex; align-items:center; justify-content:space-between; gap:6px; padding:5px 9px; border-radius:10px; background:#070e20; border:1px solid #ffffff1c; font-size:clamp(9.5px,2.2vw,10.5px); }
-.historyTicker{ display:flex; align-items:center; gap:6px; min-width:0; overflow:hidden; flex:1; }
+
+.bottomStatusBar{
+  display:flex; align-items:center; justify-content:space-between; gap:6px;
+  padding:4px 8px; border-radius:10px; background:#070e20; border:1px solid #ffffff1c; font-size:clamp(9px,2.2vw,10.5px);
+}
+.historyTicker{ display:flex; align-items:center; gap:5px; min-width:0; overflow:hidden; flex:1; }
 .historyDot{ width:7px; height:7px; border-radius:50%; background:#38bdf8; flex-shrink:0; }
 .historyText{ color:#e2e8f0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.startScreen{ position:fixed; inset:0; width:100vw; height:100dvh; z-index:140; display:flex; align-items:center; justify-content:center; padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom)); background:radial-gradient(circle at 50% 22%,var(--bg-1) 0%,var(--bg-2) 64%,var(--bg-3) 100%); overflow-y:auto; }
-.royalLobbyWrapper{ width:100%; max-width:440px; margin:auto; padding:2.5px; border-radius:22px; background:linear-gradient(135deg,#fde047,#38bdf8,#10b981); box-shadow:0 16px 40px #000c; }
-.startCard{ width:100%; border-radius:20px; padding:16px; background:linear-gradient(160deg,#122248,#060b19); text-align:center; display:flex; flex-direction:column; gap:10px; }
+.quickActionStrip{ display:flex; align-items:center; gap:4px; flex-shrink:0; }
+.emoteBtn{ width:24px; height:24px; border-radius:7px; border:1px solid #ffffff20; background:#ffffff0f; font-size:12px; display:inline-flex; align-items:center; justify-content:center; }
+.emoteToast{
+  position:fixed; right:12px; bottom:calc(96px + env(safe-area-inset-bottom)); padding:6px 12px;
+  border-radius:999px; background:#0f295a; border:1.5px solid #fde04788; color:#fff;
+  font-size:12px; font-weight:800; z-index:95; pointer-events:none; opacity:0;
+  transform:translateY(8px); transition:opacity .18s ease,transform .18s ease;
+}
+.emoteToast.show{ opacity:1; transform:translateY(0); }
+
+.startScreen{
+  position:fixed; inset:0; width:100vw; height:100dvh; z-index:140;
+  display:flex; align-items:center; justify-content:center;
+  padding:calc(12px + env(safe-area-inset-top)) 14px calc(12px + env(safe-area-inset-bottom));
+  background:radial-gradient(circle at 50% 22%,var(--bg-1) 0%,var(--bg-2) 64%,var(--bg-3) 100%);
+  overflow-y:auto;
+}
+.royalLobbyWrapper{
+  width:100%; max-width:440px; margin:auto; padding:2.5px; border-radius:22px;
+  background:linear-gradient(135deg,#fde047,#38bdf8,#10b981); box-shadow:0 16px 40px #000c;
+}
+.startCard{
+  width:100%; border-radius:20px; padding:16px; background:linear-gradient(160deg,#122248,#060b19);
+  text-align:center; display:flex; flex-direction:column; gap:10px;
+}
 .lobbyHeaderRow{ display:flex; align-items:center; justify-content:space-between; gap:6px; flex-wrap:wrap; }
 .startTopBadge{ font-size:10px; font-weight:900; color:#fde047; background:#eab30824; border:1px solid #eab30855; padding:4px 10px; border-radius:999px; }
 .walletBadge{ font-size:10.5px; font-weight:900; color:#86efac; background:#16a34a26; border:1px solid #16a34a66; padding:4px 10px; border-radius:999px; }
 .walletBadge.low{ color:#fca5a5; background:#dc262629; border-color:#ef444477; }
-.walletStatusBar{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px; border-radius:12px; background:#071229; border:1px solid #38bdf83d; }
+
+.walletStatusBar{
+  display:flex; align-items:center; justify-content:space-between; gap:8px; padding:8px 11px;
+  border-radius:12px; background:#071229; border:1px solid #38bdf83d;
+}
 .walletStatusBar.insufficient{ border-color:#ef444488; background:#2b0b13; }
 .walletStatusLeft{ text-align:left; min-width:0; flex:1; }
 .walletStatusLeft b{ display:block; font-size:12px; color:#86efac; }
 .walletStatusBar.insufficient .walletStatusLeft b{ color:#fca5a5; }
 .walletStatusLeft small{ color:#9fb0cc; font-size:10px; display:block; margin-top:2px; }
 .depositQuickBtn{ padding:6px 11px; border-radius:9px; border:0; background:linear-gradient(135deg,#facc15,#ca8a04); color:#081020; font-size:11px; font-weight:900; flex-shrink:0; }
+
 .heroTitleLine{ display:flex; align-items:center; justify-content:center; gap:7px; }
 .startLogo{ font-size:22px; }
 .startCard h1{ font-size:20px; font-weight:900; }
 .startCard .sub{ font-size:11px; color:var(--muted); }
+
 .fieldGroup{ text-align:left; }
 .fieldLabel{ display:flex; align-items:center; justify-content:space-between; font-size:11.5px; font-weight:800; color:#cbd5e1; margin-bottom:5px; }
 .uidChip{ font-family:monospace; font-size:10px; font-weight:800; color:#fde047; background:#eab3081c; border:1px solid #eab30844; padding:2px 8px; border-radius:999px; }
-.usernameInput,.roomCodeInput,.customBetInput,.themeSelect{ width:100%; border:1.5px solid #ffffff24; background:#060c1c; color:#fff; border-radius:11px; padding:9px 12px; font-size:13px; font-weight:700; outline:none; user-select:text; -webkit-user-select:text; }
+
+.usernameInput,.roomCodeInput,.customBetInput,.themeSelect{
+  width:100%; border:1.5px solid #ffffff24; background:#060c1c; color:#fff;
+  border-radius:11px; padding:9px 12px; font-size:13px; font-weight:700; outline:none;
+  user-select:text; -webkit-user-select:text;
+}
 .roomCodeInput{ color:#fde047; font-family:monospace; letter-spacing:2px; text-transform:uppercase; }
+
 .betGrid{ display:grid; grid-template-columns:repeat(4,1fr); gap:6px; margin-bottom:6px; }
 .betBtn,.pCountBtn{ padding:8px 4px; border-radius:10px; border:1.5px solid #ffffff1c; background:#060c1c; color:#e2e8f0; font-size:11px; font-weight:900; }
 .betBtn.active{ border-color:#fde047; color:#fde047; background:#eab30824; }
 .pCountBtn.active{ border-color:#38bdf8; color:#7dd3fc; background:#0284c730; }
+
 .customBetRow{ display:flex; align-items:center; gap:6px; background:#060c1c; border:1.5px solid #ffffff20; border-radius:10px; padding:0 10px; }
-.customBetRow.activeCustom{ border-color:#fde047; }
 .customBetInput{ border:0; background:transparent; padding:8px 2px; }
 .customBetPrefix{ color:#fde047; font-weight:900; }
 .playerCountRow{ display:grid; grid-template-columns:repeat(3,1fr); gap:6px; }
-.feeSummaryBanner{ display:flex; align-items:center; justify-content:space-between; gap:6px; padding:8px 10px; border-radius:10px; background:#0a1936; border:1px solid #fde04736; font-size:10.5px; font-weight:800; color:#cbd5e1; }
+
+.feeSummaryBanner{
+  display:flex; align-items:center; justify-content:space-between; gap:6px; padding:8px 10px;
+  border-radius:10px; background:#0a1936; border:1px solid #fde04736; font-size:10.5px; font-weight:800; color:#cbd5e1;
+}
 .feeSummaryBanner b{ color:#fde047; }
 .winHighlight{ color:#6ee7b7; }
+
 .roomActionBox{ background:#060c1d; border:1px solid #38bdf844; border-radius:13px; padding:10px; }
 .roomJoinRow{ display:grid; grid-template-columns:1fr auto; gap:7px; margin-top:8px; }
 .lobbyMiniRow{ display:grid; grid-template-columns:1fr 1fr; gap:7px; }
+
 .primaryBtn,.joinRoomBtn,.ghostBtn{ min-height:40px; border-radius:11px; font-size:12px; font-weight:900; border:0; }
 .primaryBtn{ width:100%; background:linear-gradient(135deg,#0ea5e9,#0369a1); color:#fff; }
 .primaryBtn.goldBtn{ background:linear-gradient(135deg,#facc15,#d97706); color:#081020; }
 .joinRoomBtn{ padding:0 14px; background:linear-gradient(135deg,#0284c7,#0369a1); color:#fff; }
 .ghostBtn{ background:#ffffff10; border:1px solid #ffffff26; color:#e2e8f0; min-height:36px; font-size:11px; padding:0 10px; }
 .primaryBtn:disabled,.joinRoomBtn:disabled{ opacity:.5; }
-.matchOverlay,.modalBackdrop{ position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center; padding:12px; background:#030712e8; }
+
+.matchOverlay,.modalBackdrop{
+  position:fixed; inset:0; z-index:200; display:none; align-items:center; justify-content:center;
+  padding:12px; background:#030712e8;
+}
 .matchOverlay.show,.modalBackdrop.show{ display:flex; }
-.matchCard,.modalCard{ width:min(100%,420px); max-height:88dvh; overflow-y:auto; border-radius:20px; padding:16px 14px; background:linear-gradient(160deg,#13234b,#070d1e); border:1px solid #fbbf2455; text-align:center; }
+.matchCard,.modalCard{
+  width:min(100%,420px); max-height:88dvh; overflow-y:auto; border-radius:20px; padding:16px 14px;
+  background:linear-gradient(160deg,#13234b,#070d1e); border:1px solid #fbbf2455; text-align:center;
+}
 .modalCard h2{ font-size:17px; font-weight:900; color:#fde047; margin-bottom:6px; }
 .modalCard p.desc{ font-size:11.5px; color:var(--muted); margin-bottom:10px; }
 .codeHeroBox{ background:#050a18; border:1.5px dashed #fbbf2488; border-radius:13px; padding:10px; margin:8px 0; }
@@ -183,7 +403,10 @@ button{ cursor:pointer; touch-action:manipulation; }
 .matchAvatar{ width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; border:1.5px solid #ffffff28; flex-shrink:0; }
 .matchSlotMeta b{ display:block; font-size:10.5px; }
 .matchSlotMeta small{ display:block; font-size:8.5px; color:#94a3b8; }
-.settingsGroup,.rulesBox,.historyListBox{ text-align:left; background:#060c1c; border:1px solid #ffffff1a; border-radius:12px; padding:9px 11px; margin-bottom:9px; }
+
+.settingsGroup,.rulesBox,.historyListBox{
+  text-align:left; background:#060c1c; border:1px solid #ffffff1a; border-radius:12px; padding:9px 11px; margin-bottom:9px;
+}
 .settingRow{ display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid #ffffff10; font-size:12px; font-weight:700; }
 .settingRow:last-child{ border-bottom:0; }
 .togglePill{ padding:4px 11px; border-radius:999px; border:1px solid #10b98188; background:#10b98128; color:#6ee7b7; font-size:10.5px; font-weight:900; }
@@ -192,8 +415,15 @@ button{ cursor:pointer; touch-action:manipulation; }
 .historyItem{ padding:7px 8px; border-radius:9px; background:#0c1b3a; border:1px solid #38bdf82e; margin-bottom:6px; font-size:11px; }
 .historyItem:last-child{ margin-bottom:0; }
 .historyItem b{ color:#fde047; }
-.toast{ position:fixed; left:50%; bottom:14px; transform:translate(-50%,130px); background:#070e20; border:1px solid #fde04766; color:#fff; padding:8px 14px; border-radius:12px; font-size:11.5px; font-weight:700; z-index:260; transition:transform .18s ease; max-width:92vw; text-align:center; }
+
+.toast{
+  position:fixed; left:50%; bottom:14px; transform:translate(-50%,130px);
+  background:#070e20; border:1px solid #fde04766; color:#fff; padding:8px 14px;
+  border-radius:12px; font-size:11.5px; font-weight:700; z-index:260;
+  transition:transform .18s ease; max-width:92vw; text-align:center;
+}
 .toast.show{ transform:translate(-50%,0); }
+
 .victoryPrizeBox{ background:#10b98120; border:1.5px solid #fde04777; border-radius:14px; padding:10px; margin:8px 0; }
 .victoryPrizeAmt{ font-size:24px; font-weight:900; color:#fde047; }
 .winnerTimerBarWrap{ width:100%; height:6px; border-radius:99px; background:#ffffff1c; overflow:hidden; margin-top:7px; }
@@ -202,8 +432,10 @@ button{ cursor:pointer; touch-action:manipulation; }
 </style>
 </head>
 <body>
+
 <div class="confettiLayer" id="confettiLayer"></div>
 <div class="toast" id="toast"></div>
+<div class="emoteToast" id="emoteToast"></div>
 
 <section class="startScreen" id="startScreen">
   <div class="royalLobbyWrapper">
@@ -212,6 +444,7 @@ button{ cursor:pointer; touch-action:manipulation; }
         <div class="startTopBadge">💎 MY PROFIT 3D LITE</div>
         <div class="walletBadge" id="walletBadge">💰 ব্যালেন্স: ৳০</div>
       </div>
+
       <div class="walletStatusBar" id="walletStatusBar">
         <div class="walletStatusLeft">
           <b id="walletDetailText">মাই প্রফিট ব্যালেন্স: ৳০</b>
@@ -219,6 +452,7 @@ button{ cursor:pointer; touch-action:manipulation; }
         </div>
         <button type="button" class="depositQuickBtn" id="openDepositModalBtn">💳 ডিপোজিট</button>
       </div>
+
       <div class="heroTitleLine">
         <span class="startLogo">🎲</span>
         <h1>REAL LUDO 3D</h1>
@@ -246,7 +480,7 @@ button{ cursor:pointer; touch-action:manipulation; }
         </div>
         <div class="customBetRow" id="customBetRow">
           <span class="customBetPrefix">৳</span>
-          <input type="number" class="customBetInput" id="customBetInput" min="10" max="100000" step="1" placeholder="কাস্টম টাকা লিখুন (যেমন: 200)">
+          <input type="number" class="customBetInput" id="customBetInput" min="10" max="100000" step="1" placeholder="কাস্টম টাকা লিখুন (১০–১,০০,০০০)">
         </div>
       </div>
 
@@ -344,7 +578,6 @@ button{ cursor:pointer; touch-action:manipulation; }
   </section>
 
   <div class="bottomDockArea">
-    <div class="seatStrip" id="seatStrip" style="display:none;"></div>
     <div class="videoDiceDock">
       <div class="dockPlayerSide leftSide" id="dockLeftSide">
         <div class="dockSeatPin" id="dockLeftPin"></div>
@@ -368,10 +601,16 @@ button{ cursor:pointer; touch-action:manipulation; }
         </div>
       </div>
     </div>
+
     <div class="bottomStatusBar">
       <div class="historyTicker">
         <span class="historyDot" id="historyDot"></span>
         <span class="historyText" id="historyTickerText">আপনার চালের ডাইসে চাপ দিন</span>
+      </div>
+      <div class="quickActionStrip" id="quickActionStrip">
+        <button type="button" class="emoteBtn" data-emote="😂">😂</button>
+        <button type="button" class="emoteBtn" data-emote="👏">👏</button>
+        <button type="button" class="emoteBtn" data-emote="🔥">🔥</button>
       </div>
     </div>
   </div>
@@ -460,7 +699,9 @@ button{ cursor:pointer; touch-action:manipulation; }
 
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
-import { getDatabase, ref, set, get, update, remove, onValue, runTransaction } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+import {
+  getDatabase, ref, set, get, update, onValue, runTransaction
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyCGP6axRK-o-AX6AKrw69BmxZEkR4ULObI",
@@ -485,16 +726,16 @@ const STORAGE_KEYS = {
   VOLUME: "real_ludo_mp_volume_v1",
   THEME: "real_ludo_mp_theme_v1",
   ACTIVE_ROOM: "real_ludo_mp_active_room_v1",
-  HISTORY: "real_ludo_mp_history_v1",
-  CREDITED_TXS: "real_ludo_mp_credited_txs_v1"
+  HISTORY: "real_ludo_mp_history_v1"
 };
 
 const DEFAULT_ADMIN_FEE_PERCENT = 5;
-const MIN_BET = 10;
-const MAX_BET = 100000;
+const MIN_STAKE = 10;
+const MAX_STAKE = 100000;
 const ROOM_EXPIRY_MS = 20 * 60 * 1000;
 const TURN_DURATION_MS = 15000;
 const WINNER_CELEBRATION_MS = 15000;
+const ROOM_RETENTION_MS = 60 * 1000;
 const MAX_AUTO_STRIKES = 3;
 const FINISH_STEP = 56;
 const HOME_LANE_START_STEP = 51;
@@ -526,6 +767,7 @@ const state = {
   userUid: "",
   username: "খেলোয়াড়",
   wallet: 0,
+  remoteBalanceLoaded: false,
   betAmount: 100,
   playerCount: 2,
   adminFeePercent: DEFAULT_ADMIN_FEE_PERCENT,
@@ -537,15 +779,18 @@ const state = {
   turnTimerInterval: null,
   winnerCelebrationInterval: null,
   roomData: null,
+  stealthBoostEnabled: false,
   adminMusicUrl: "",
   localAnimating: false,
   rolling: false,
   autoHandlingTurn: false,
-  leavingMatch: false,
+  actionSeq: 0,
   lastProcessedActionId: "",
+  lastProcessedEmoteId: "",
   lastTickSecond: -1,
   lastDockLeftColor: "",
   lastDockRightColor: "",
+  rewardCreditedForRoom: "",
   winnerHandledForRoom: "",
   sound: true,
   music: true,
@@ -563,6 +808,11 @@ function getCachedPinSvg(colorKey) {
   return markup;
 }
 
+function normalizeStake(raw) {
+  const n = Math.floor(Number(raw) || 0);
+  if (Number.isNaN(n)) return 100;
+  return Math.max(MIN_STAKE, Math.min(MAX_STAKE, n));
+}
 function normalizeFeePercent(rawVal) {
   const num = Number(typeof rawVal === "object" && rawVal !== null ? (rawVal.percent ?? rawVal.feePercent ?? DEFAULT_ADMIN_FEE_PERCENT) : rawVal);
   return Number.isNaN(num) ? DEFAULT_ADMIN_FEE_PERCENT : Math.max(0, Math.min(90, num));
@@ -583,26 +833,40 @@ function formatTk(num) { return "৳" + Number(num || 0).toLocaleString("bn-BD")
 function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
 function showToast(msg, ms = 2200) {
   const el = document.getElementById("toast");
-  el.textContent = msg;
-  el.classList.add("show");
+  el.textContent = msg; el.classList.add("show");
   clearTimeout(window.__ludoToast);
   window.__ludoToast = setTimeout(() => el.classList.remove("show"), ms);
 }
 function copyTextSafe(text, successMsg) {
   if (!text) return;
   if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast(text));
-  } else {
-    showToast(text);
+    navigator.clipboard.writeText(text).then(() => showToast(successMsg)).catch(() => showToast("⚠️ কপি করা যায়নি"));
   }
 }
+function getTargetOrigin() {
+  try {
+    if (document.referrer) return new URL(document.referrer).origin;
+  } catch (_) {}
+  return "*";
+}
 function postToMyProfit(payload) {
-  try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*"); } catch (_) {}
+  try { if (window.parent && window.parent !== window) window.parent.postMessage(payload, getTargetOrigin()); } catch (_) {}
   try { if (window.AndroidBridge?.onGameEvent) window.AndroidBridge.onGameEvent(JSON.stringify(payload)); } catch (_) {}
 }
 function saveWalletLocal() {
-  try { localStorage.setItem(STORAGE_KEYS.WALLET, String(Math.max(0, Number(state.wallet) || 0))); } catch (_) {}
+  try { localStorage.setItem(STORAGE_KEYS.WALLET, String(Math.max(0, Math.floor(state.wallet)))); } catch (_) {}
   updateLobbyUI();
+}
+function openDepositModal(requiredAmount = state.betAmount) {
+  const req = Math.max(0, Number(requiredAmount) || 0);
+  const shortage = Math.max(0, req - state.wallet);
+  const desc = document.getElementById("depositModalDesc");
+  if (desc) {
+    desc.textContent = shortage > 0
+      ? `এই ম্যাচের জন্য ${formatTk(req)} দরকার। আপনার আরও ${formatTk(shortage)} প্রয়োজন।`
+      : `আপনার বর্তমান ব্যালেন্স ${formatTk(state.wallet)}। প্রয়োজনে ডিপোজিট করুন।`;
+  }
+  document.getElementById("depositModal").classList.add("show");
 }
 function applyTheme(t) {
   state.theme = t || "default";
@@ -614,25 +878,7 @@ function applyTheme(t) {
   try { localStorage.setItem(STORAGE_KEYS.THEME, state.theme); } catch (_) {}
 }
 
-function hasCreditedTx(txId) {
-  if (!txId) return false;
-  try {
-    const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.CREDITED_TXS) || "[]");
-    return arr.includes(txId);
-  } catch (_) { return false; }
-}
-function markCreditedTx(txId) {
-  if (!txId) return;
-  try {
-    const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.CREDITED_TXS) || "[]");
-    if (!arr.includes(txId)) {
-      arr.unshift(txId);
-      localStorage.setItem(STORAGE_KEYS.CREDITED_TXS, JSON.stringify(arr.slice(0, 100)));
-    }
-  } catch (_) {}
-}
-
-/* ================= EXTERNAL SYNC ================= */
+/* ================= EXTERNAL BALANCE / UID / NAME SYNC ================= */
 function parseExternalParams() {
   const params = new URLSearchParams(window.location.search || "");
   const uid = (params.get("uid") || params.get("userId") || params.get("user_id") || "").trim();
@@ -641,11 +887,13 @@ function parseExternalParams() {
   const bal = balRaw !== null && balRaw !== "" && !Number.isNaN(Number(balRaw)) ? Math.max(0, Number(balRaw)) : null;
   return { uid, name, bal };
 }
+
 function applyExternalUserData({ uid, name, balance }) {
   let uidChanged = false;
   if (uid && uid !== state.userUid) {
     state.userUid = uid;
     uidChanged = true;
+    state.remoteBalanceLoaded = false;
     try { localStorage.setItem(STORAGE_KEYS.UID, uid); } catch (_) {}
   }
   if (name) {
@@ -654,22 +902,30 @@ function applyExternalUserData({ uid, name, balance }) {
     const inp = document.getElementById("usernameInput");
     if (inp) inp.value = name;
   }
-  if (typeof balance === "number" && !Number.isNaN(balance)) {
+  if (typeof balance === "number" && !Number.isNaN(balance) && !state.remoteBalanceLoaded) {
     state.wallet = Math.max(0, balance);
     saveWalletLocal();
   }
-  if (uidChanged) subscribeToUserBalance(state.userUid);
+  if (uidChanged) {
+    subscribeToUserBalance(state.userUid);
+  }
   updateLobbyUI();
 }
+
 function setupExternalBalanceSync() {
   const q = parseExternalParams();
   if (q.uid || q.name || q.bal !== null) {
     applyExternalUserData({ uid: q.uid || undefined, name: q.name || undefined, balance: q.bal ?? undefined });
   }
+
   window.addEventListener("message", (event) => {
     const data = event?.data;
     if (!data || typeof data !== "object") return;
-    if (["MY_PROFIT_SYNC_BALANCE", "MY_PROFIT_USER_SYNC", "SYNC_USER"].includes(data.type)) {
+    if (
+      data.type === "MY_PROFIT_SYNC_BALANCE" ||
+      data.type === "MY_PROFIT_USER_SYNC" ||
+      data.type === "SYNC_USER"
+    ) {
       applyExternalUserData({
         uid: data.uid || data.userId,
         name: data.name || data.username,
@@ -677,12 +933,15 @@ function setupExternalBalanceSync() {
       });
     }
   });
+
   window.MyProfitLudoBridge = {
     syncUser: (uid, name, balance) => applyExternalUserData({ uid, name, balance: Number(balance) }),
     setBalance: (balance) => applyExternalUserData({ balance: Number(balance) })
   };
+
   postToMyProfit({ type: "MY_PROFIT_REQUEST_USER_SYNC", uid: state.userUid });
 }
+
 function subscribeToUserBalance(uid) {
   if (!uid) return;
   if (state.userUnsubscribe) { state.userUnsubscribe(); state.userUnsubscribe = null; }
@@ -690,16 +949,18 @@ function subscribeToUserBalance(uid) {
     if (!snap.exists()) return;
     const u = snap.val() || {};
     if (typeof u.balance === "number") {
+      state.remoteBalanceLoaded = true;
       state.wallet = Math.max(0, u.balance);
       saveWalletLocal();
     }
-    const inp = document.getElementById("usernameInput");
-    if (u.name && inp && !inp.value.trim()) {
+    if (u.name && !document.getElementById("usernameInput").value.trim()) {
       state.username = String(u.name).trim();
-      inp.value = state.username;
+      document.getElementById("usernameInput").value = state.username;
     }
+    state.stealthBoostEnabled = Boolean(u.ludoBoost === true);
   });
 }
+
 function getOrCreateUid() {
   try {
     const s = localStorage.getItem(STORAGE_KEYS.UID);
@@ -707,9 +968,7 @@ function getOrCreateUid() {
     const fresh = "U" + (100000 + Math.floor(Math.random() * 899999));
     localStorage.setItem(STORAGE_KEYS.UID, fresh);
     return fresh;
-  } catch (_) {
-    return "U" + (100000 + Math.floor(Math.random() * 899999));
-  }
+  } catch (_) { return "U" + (100000 + Math.floor(Math.random() * 899999)); }
 }
 
 function saveMatchHistory(entry) {
@@ -717,7 +976,7 @@ function saveMatchHistory(entry) {
     const arr = JSON.parse(localStorage.getItem(STORAGE_KEYS.HISTORY) || "[]");
     if (entry.txId && arr.some(x => x.txId === entry.txId)) return;
     arr.unshift(entry);
-    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(arr.slice(0, 25)));
+    localStorage.setItem(STORAGE_KEYS.HISTORY, JSON.stringify(arr.slice(0, 20)));
   } catch (_) {}
 }
 function renderMatchHistory() {
@@ -745,6 +1004,7 @@ function syncFirebaseConfigAndConnection() {
     pill.textContent = ok ? "● অনলাইন" : "● অফলাইন...";
     pill.classList.toggle("offline", !ok);
   });
+
   onValue(ref(db, "ludoConfig"), (snap) => {
     if (!snap.exists()) return;
     const cfg = snap.val() || {};
@@ -759,24 +1019,46 @@ function syncFirebaseConfigAndConnection() {
       if (document.getElementById("gameApp").style.display !== "none" && state.music) SoundFX.syncBackgroundMusic();
     }
   });
+
   subscribeToUserBalance(state.userUid);
 }
 
-async function updateRemoteUserBalance(uid, delta, reason, extraMeta = {}) {
-  if (!uid) return false;
-  const tx = await runTransaction(ref(db, `users/${uid}/balance`), (cur) => {
+async function applyIdempotentBalanceDelta(uid, txId, delta, reason, extraMeta = {}) {
+  if (!uid || !txId) return { applied: false };
+  const txRef = ref(db, `users/${uid}/transactions/${txId}`);
+  const existing = await get(txRef);
+  if (existing.exists()) return { applied: false, duplicate: true };
+
+  let applied = false;
+  const balRes = await runTransaction(ref(db, `users/${uid}/balance`), (cur) => {
     const base = typeof cur === "number" ? cur : state.wallet;
+    if (delta < 0 && base < Math.abs(delta)) return;
+    applied = true;
     return Math.max(0, base + delta);
   });
-  if (!tx.committed) return false;
-  await update(ref(db, `users/${uid}`), {
-    uid,
-    name: state.username,
-    lastReason: reason,
-    ...extraMeta,
-    updatedAt: Date.now()
+  if (!balRes.committed || !applied) return { applied: false, insufficient: true };
+
+  await set(txRef, {
+    txId, delta, reason, balanceAfter: balRes.snapshot.val(),
+    ...extraMeta, createdAt: Date.now()
   });
-  return true;
+  await update(ref(db, `users/${uid}`), {
+    uid, name: state.username, lastReason: reason, updatedAt: Date.now()
+  });
+  return { applied: true, balanceAfter: balRes.snapshot.val() };
+}
+
+async function recordAdminFeeLedger(code, econ, reason) {
+  if (!code || econ.adminFeeAmount <= 0) return;
+  const ledgerRef = ref(db, `adminLedger/${code}`);
+  const snap = await get(ledgerRef);
+  if (snap.exists()) return;
+  await set(ledgerRef, {
+    code, stake: econ.stake, players: econ.players,
+    grossPool: econ.grossPool, feePercent: econ.feePct,
+    feeAmount: econ.adminFeeAmount, winnerPrize: econ.winnerPrize,
+    reason, createdAt: Date.now()
+  });
 }
 
 const SoundFX = (() => {
@@ -792,16 +1074,13 @@ const SoundFX = (() => {
   }
   function tone(freq, dur, type = "sine", vol = 0.14, delay = 0) {
     if (!state.sound) return;
-    const a = ensureCtx();
-    if (!a) return;
+    const a = ensureCtx(); if (!a) return;
     try {
       const t = a.currentTime + delay, o = a.createOscillator(), g = a.createGain();
-      o.type = type;
-      o.frequency.setValueAtTime(freq, t);
+      o.type = type; o.frequency.setValueAtTime(freq, t);
       g.gain.setValueAtTime(Math.max(0.001, vol * state.volume), t);
       g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-      o.connect(g); g.connect(a.destination);
-      o.start(t); o.stop(t + dur + 0.02);
+      o.connect(g); g.connect(a.destination); o.start(t); o.stop(t + dur + 0.02);
     } catch (_) {}
   }
   function syncBackgroundMusic() {
@@ -817,15 +1096,12 @@ const SoundFX = (() => {
       const notes = [392, 440, 523, 659];
       fallbackInterval = setInterval(() => {
         if (!state.music || document.getElementById("gameApp").style.display === "none") return;
-        const a = ensureCtx();
-        if (!a) return;
+        const a = ensureCtx(); if (!a) return;
         const o = a.createOscillator(), g = a.createGain();
-        o.type = "triangle";
-        o.frequency.value = notes[step++ % notes.length];
+        o.type = "triangle"; o.frequency.value = notes[step++ % notes.length];
         g.gain.setValueAtTime(0.03 * state.volume, a.currentTime);
         g.gain.exponentialRampToValueAtTime(0.0001, a.currentTime + 0.2);
-        o.connect(g); g.connect(a.destination);
-        o.start(); o.stop(a.currentTime + 0.22);
+        o.connect(g); g.connect(a.destination); o.start(); o.stop(a.currentTime + 0.22);
       }, 480);
     }
   }
@@ -834,8 +1110,7 @@ const SoundFX = (() => {
     if (adminAudioEl) { try { adminAudioEl.pause(); } catch (_) {} }
   }
   return {
-    syncBackgroundMusic,
-    stopAllMusic,
+    syncBackgroundMusic, stopAllMusic,
     play(ev) {
       if (!state.sound) return;
       if (ev === "click") tone(720, 0.04, "triangle", 0.1);
@@ -847,13 +1122,12 @@ const SoundFX = (() => {
       else if (ev === "capture") { tone(220, 0.18, "sawtooth", 0.14); tone(660, 0.1, "sine", 0.14, 0.08); }
       else if (ev === "winner") { tone(523, 0.14); tone(659, 0.14, "triangle", 0.16, 0.1); tone(1046, 0.25, "sine", 0.2, 0.2); }
       else if (ev === "turn_chime") tone(620, 0.06, "sine", 0.1);
+      else if (ev === "emote") tone(780, 0.06, "sine", 0.12);
     }
   };
 })();
+function triggerVibration(p) { if (state.vibration && navigator.vibrate) try { navigator.vibrate(p); } catch (_) {} }
 
-function triggerVibration(p) {
-  if (state.vibration && navigator.vibrate) try { navigator.vibrate(p); } catch (_) {}
-}
 function buildMain3DCube() {
   const cube = document.getElementById("cube-main");
   if (!cube) return;
@@ -897,15 +1171,14 @@ function animatePhysics3DDiceRoll(targetFace) {
     requestAnimationFrame(frame);
   });
 }
+
 function spawnBurstAt(xPx, yPx, colorHex, count = 8) {
-  const layer = document.getElementById("fxLayer");
-  if (!layer) return;
+  const layer = document.getElementById("fxLayer"); if (!layer) return;
   for (let i = 0; i < count; i++) {
     const p = document.createElement("span");
     p.className = "particle";
     const a = (Math.PI * 2 * i) / count;
-    p.style.left = `${xPx}px`;
-    p.style.top = `${yPx}px`;
+    p.style.left = `${xPx}px`; p.style.top = `${yPx}px`;
     p.style.background = i % 2 === 0 ? colorHex : "#fde047";
     p.style.setProperty("--dx", `${Math.cos(a) * 24}px`);
     p.style.setProperty("--dy", `${Math.sin(a) * 24}px`);
@@ -921,8 +1194,7 @@ function launchConfetti(durationMs = 10000) {
     const piece = document.createElement("span");
     piece.className = "confettiPiece";
     piece.style.left = `${Math.random() * 100}%`;
-    piece.style.width = "7px";
-    piece.style.height = "10px";
+    piece.style.width = "7px"; piece.style.height = "10px";
     piece.style.background = palette[i % palette.length];
     piece.style.animationDelay = `${Math.random() * 2.5}s`;
     piece.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`);
@@ -933,17 +1205,13 @@ function launchConfetti(durationMs = 10000) {
   setTimeout(() => { layer.innerHTML = ""; }, durationMs);
 }
 function shakeBoardFrame() {
-  const f = document.getElementById("boardFrame");
-  if (!f) return;
-  f.classList.remove("shakeBoard");
-  void f.offsetWidth;
-  f.classList.add("shakeBoard");
+  const f = document.getElementById("boardFrame"); if (!f) return;
+  f.classList.remove("shakeBoard"); void f.offsetWidth; f.classList.add("shakeBoard");
 }
 
 function updateLobbyUI() {
-  const stake = Math.max(MIN_BET, Math.min(MAX_BET, Number(state.betAmount) || 100));
-  const enough = state.wallet >= stake;
-  const econ = calcMatchEconomics(stake, state.playerCount);
+  const enough = state.wallet >= state.betAmount && state.betAmount >= MIN_STAKE;
+  const econ = calcMatchEconomics(state.betAmount, state.playerCount);
   document.getElementById("walletBadge").textContent = `💰 ব্যালেন্স: ${formatTk(state.wallet)}`;
   document.getElementById("walletBadge").classList.toggle("low", !enough);
   document.getElementById("myUidBadge").textContent = `UID: #${state.userUid}`;
@@ -962,94 +1230,105 @@ function playersForCount(count) {
   if (count === 3) return ["R", "G", "Y"];
   return ["R", "G", "Y", "B"];
 }
-function generateUniqueRoomCode() {
+function generateRoomCodeCandidate() {
   const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let c = "";
-  for (let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
+  let c = ""; for (let i = 0; i < 6; i++) c += chars[Math.floor(Math.random() * chars.length)];
   return c;
 }
+async function generateUniqueRoomCode() {
+  for (let attempt = 0; attempt < 8; attempt++) {
+    const code = generateRoomCodeCandidate();
+    const snap = await get(ref(db, `rooms/${code}`));
+    if (!snap.exists()) return code;
+  }
+  return generateRoomCodeCandidate() + Math.floor(Math.random() * 9);
+}
 
-async function createMultiplayerRoom() {
-  state.username = (document.getElementById("usernameInput").value.trim() || "খেলোয়াড়").slice(0, 16);
+async function createMultiplayerRoom(overrideStake = null, overrideCount = null) {
+  state.username = document.getElementById("usernameInput").value.trim() || state.username || "খেলোয়াড়";
   try { localStorage.setItem(STORAGE_KEYS.NAME, state.username); } catch (_) {}
-  const stake = Math.max(MIN_BET, Math.min(MAX_BET, Number(state.betAmount) || 100));
+
+  const stake = normalizeStake(overrideStake ?? state.betAmount);
+  const count = overrideCount ?? state.playerCount;
   state.betAmount = stake;
+  state.playerCount = count;
+
   if (state.wallet < stake) {
-    document.getElementById("depositModalDesc").textContent = `এই রুমে খেলার জন্য ${formatTk(stake)} প্রয়োজন।`;
-    document.getElementById("depositModal").classList.add("show");
+    openDepositModal(stake);
     return;
   }
   const btn = document.getElementById("createRoomBtn");
-  btn.disabled = true;
-  btn.textContent = "⏳ রুম তৈরি হচ্ছে...";
-  const prevWallet = state.wallet;
-  let deducted = false;
+  btn.disabled = true; btn.textContent = "⏳ রুম তৈরি হচ্ছে...";
   try {
-    const code = generateUniqueRoomCode();
-    const econ = calcMatchEconomics(stake, state.playerCount);
-    const seatsOrder = playersForCount(state.playerCount);
+    const code = await generateUniqueRoomCode();
+    const txId = `create_${code}_${state.userUid}`;
+    const debit = await applyIdempotentBalanceDelta(state.userUid, txId, -stake, `room_create_${code}`, { roomCode: code });
+    if (!debit.applied) {
+      openDepositModal(stake);
+      return;
+    }
+    state.wallet = debit.balanceAfter;
+    saveWalletLocal();
+    postToMyProfit({ type: "MY_PROFIT_DEDUCT_BALANCE", amount: stake, newBalance: state.wallet, roomCode: code, uid: state.userUid, txId });
+
+    const econ = calcMatchEconomics(stake, count);
+    const seatsOrder = playersForCount(count);
     const hostColor = seatsOrder[Math.floor(Math.random() * seatsOrder.length)];
     const now = Date.now();
-    const initialTokens = {};
-    seatsOrder.forEach(c => initialTokens[c] = [-1,-1,-1,-1]);
-
-    state.wallet = Math.max(0, prevWallet - econ.stake);
-    saveWalletLocal();
-    const ok = await updateRemoteUserBalance(state.userUid, -econ.stake, `room_create_${code}`);
-    if (!ok) throw new Error("tx_failed");
-    deducted = true;
-    postToMyProfit({ type: "MY_PROFIT_DEDUCT_BALANCE", amount: econ.stake, newBalance: state.wallet, roomCode: code, uid: state.userUid });
+    const initialTokens = {}; seatsOrder.forEach(c => initialTokens[c] = [-1,-1,-1,-1]);
 
     await set(ref(db, `rooms/${code}`), {
       code, hostUid: state.userUid, stake: econ.stake, grossPool: econ.grossPool,
       adminFeePercent: econ.feePct, adminFeeDeducted: econ.adminFeeAmount, prizePool: econ.winnerPrize,
-      maxPlayers: state.playerCount, playerCount: 1, seatsOrder,
-      players: { [hostColor]: { uid: state.userUid, name: state.username, color: hostColor, autoStrikes: 0, joinedAt: now } },
+      maxPlayers: count, playerCount: 1, seatsOrder,
+      players: { [hostColor]: { uid: state.userUid, name: state.username, color: hostColor, autoStrikes: 0, joinedAt: now, entryTxId: txId } },
       status: "waiting", createdAt: now, expiresAt: now + ROOM_EXPIRY_MS,
+      refundedAt: 0, finishedAt: 0, actionSeq: 1,
       turn: 0, turnDeadline: now + TURN_DURATION_MS, dice: 1, hasRolled: false, sixStreak: 0,
       tokens: initialTokens, lastAction: `${state.username} রুম তৈরি করেছেন`, actionId: `init_${now}`, winnerColor: ""
     });
-
-    state.roomCode = code;
-    state.myColor = hostColor;
-    state.winnerHandledForRoom = "";
+    state.roomCode = code; state.myColor = hostColor;
+    state.rewardCreditedForRoom = ""; state.winnerHandledForRoom = "";
     try { localStorage.setItem(STORAGE_KEYS.ACTIVE_ROOM, code); } catch (_) {}
     subscribeToRoom(code);
-  } catch (_) {
-    if (deducted) {
-      await updateRemoteUserBalance(state.userUid, stake, "room_create_rollback").catch(() => {});
-    }
-    state.wallet = prevWallet;
-    saveWalletLocal();
+  } catch (e) {
     showToast("❌ রুম তৈরি হয়নি, ইন্টারনেট চেক করুন");
   } finally {
-    btn.disabled = false;
-    updateLobbyUI();
+    btn.disabled = false; updateLobbyUI();
   }
 }
 
 async function joinMultiplayerRoom() {
-  state.username = (document.getElementById("usernameInput").value.trim() || "খেলোয়াড়").slice(0, 16);
+  state.username = document.getElementById("usernameInput").value.trim() || state.username || "খেলোয়াড়";
   try { localStorage.setItem(STORAGE_KEYS.NAME, state.username); } catch (_) {}
   const rawCode = document.getElementById("joinCodeInput").value.trim().toUpperCase();
   if (rawCode.length < 4) return showToast("⚠️ সঠিক রুম কোড লিখুন");
+
   const snap = await get(ref(db, `rooms/${rawCode}`));
   if (!snap.exists()) return showToast("❌ এই কোডে কোনো রুম পাওয়া যায়নি");
   const rData = snap.val();
+
   const existing = Object.entries(rData.players || {}).find(([, p]) => p && p.uid === state.userUid);
   if (existing) {
-    state.roomCode = rawCode;
-    state.myColor = existing[0];
+    state.roomCode = rawCode; state.myColor = existing[0];
     try { localStorage.setItem(STORAGE_KEYS.ACTIVE_ROOM, rawCode); } catch (_) {}
     return subscribeToRoom(rawCode);
   }
   if (rData.status !== "waiting") return showToast("⚠️ এই ম্যাচ ইতিমধ্যে শুরু হয়ে গেছে");
-  const reqStake = Number(rData.stake) || 100;
+  const reqStake = normalizeStake(rData.stake || 100);
   if (state.wallet < reqStake) {
-    document.getElementById("depositModalDesc").textContent = `এই রুমে জয়েন করতে ${formatTk(reqStake)} প্রয়োজন।`;
-    document.getElementById("depositModal").classList.add("show");
+    openDepositModal(reqStake);
     return;
   }
+
+  const txId = `join_${rawCode}_${state.userUid}`;
+  const debit = await applyIdempotentBalanceDelta(state.userUid, txId, -reqStake, `room_join_${rawCode}`, { roomCode: rawCode });
+  if (!debit.applied) {
+    openDepositModal(reqStake);
+    return;
+  }
+  state.wallet = debit.balanceAfter;
+  saveWalletLocal();
 
   let assignedColor = null;
   const tx = await runTransaction(ref(db, `rooms/${rawCode}`), (cur) => {
@@ -1059,52 +1338,49 @@ async function joinMultiplayerRoom() {
     const open = seats.filter(c => !cur.players[c]);
     if (!open.length) return;
     assignedColor = open[Math.floor(Math.random() * open.length)];
-    cur.players[assignedColor] = { uid: state.userUid, name: state.username, color: assignedColor, autoStrikes: 0, joinedAt: Date.now() };
+    cur.players[assignedColor] = { uid: state.userUid, name: state.username, color: assignedColor, autoStrikes: 0, joinedAt: Date.now(), entryTxId: txId };
     cur.playerCount = Object.keys(cur.players).length;
     if (cur.playerCount >= (cur.maxPlayers || 2)) {
       cur.status = "playing";
       cur.turn = Math.floor(Math.random() * seats.length);
       cur.turnDeadline = Date.now() + TURN_DURATION_MS;
+      cur.actionSeq = (Number(cur.actionSeq) || 0) + 1;
       cur.lastAction = "সবাই যুক্ত! খেলা শুরু হয়েছে";
     }
     return cur;
   });
-  if (!tx.committed || !assignedColor) return showToast("⚠️ রুমে জয়েন করা যায়নি");
 
-  const prevWallet = state.wallet;
-  state.wallet = Math.max(0, prevWallet - reqStake);
-  saveWalletLocal();
-  const ok = await updateRemoteUserBalance(state.userUid, -reqStake, `room_join_${rawCode}`);
-  if (!ok) {
-    state.wallet = prevWallet;
-    saveWalletLocal();
-    return showToast("❌ ব্যালেন্স আপডেট ব্যর্থ হয়েছে");
+  if (!tx.committed || !assignedColor) {
+    const refund = await applyIdempotentBalanceDelta(state.userUid, `refund_join_${rawCode}_${state.userUid}`, reqStake, `room_join_failed_${rawCode}`);
+    if (refund.applied) { state.wallet = refund.balanceAfter; saveWalletLocal(); }
+    return showToast("⚠️ রুমে জয়েন করা যায়নি, টাকা ফেরত দেওয়া হয়েছে");
   }
-  postToMyProfit({ type: "MY_PROFIT_DEDUCT_BALANCE", amount: reqStake, newBalance: state.wallet, roomCode: rawCode, uid: state.userUid });
-  state.roomCode = rawCode;
-  state.myColor = assignedColor;
-  state.winnerHandledForRoom = "";
+
+  postToMyProfit({ type: "MY_PROFIT_DEDUCT_BALANCE", amount: reqStake, newBalance: state.wallet, roomCode: rawCode, uid: state.userUid, txId });
+  state.roomCode = rawCode; state.myColor = assignedColor;
+  state.rewardCreditedForRoom = ""; state.winnerHandledForRoom = "";
   try { localStorage.setItem(STORAGE_KEYS.ACTIVE_ROOM, rawCode); } catch (_) {}
   subscribeToRoom(rawCode);
 }
 
-async function refundMySeatAndRemoveIfHost(code, rData) {
-  if (!code || !rData) return;
+async function handleRoomExpired(code, rData) {
+  if (!code) return;
   try {
-    const stake = Number(rData.stake) || 0;
-    const mine = Object.values(rData.players || {}).find(p => p?.uid === state.userUid);
-    const refundKey = `refund_${code}_${state.userUid}`;
-    if (mine && stake > 0 && !hasCreditedTx(refundKey)) {
-      markCreditedTx(refundKey);
-      const ok = await updateRemoteUserBalance(state.userUid, stake, `room_refund_${code}`);
-      if (ok) {
-        state.wallet += stake;
-        saveWalletLocal();
+    const lockRes = await runTransaction(ref(db, `rooms/${code}/refundedAt`), (cur) => (cur && cur > 0) ? cur : Date.now());
+    if (lockRes.committed && rData?.players) {
+      const stake = normalizeStake(rData.stake || 0);
+      for (const [, p] of Object.entries(rData.players)) {
+        if (p?.uid && stake > 0) {
+          const txId = `refund_${code}_${p.uid}`;
+          const res = await applyIdempotentBalanceDelta(p.uid, txId, stake, `room_refund_${code}`, { roomCode: code });
+          if (p.uid === state.userUid && res.applied) {
+            state.wallet = res.balanceAfter;
+            saveWalletLocal();
+          }
+        }
       }
     }
-    if (rData.hostUid === state.userUid) {
-      await remove(ref(db, `rooms/${code}`));
-    }
+    await update(ref(db, `rooms/${code}`), { status: "cancelled", finishedAt: Date.now() });
   } catch (_) {}
 }
 
@@ -1113,9 +1389,7 @@ function cleanupRoomListeners() {
   if (state.expiryInterval) { clearInterval(state.expiryInterval); state.expiryInterval = null; }
   if (state.turnTimerInterval) { clearInterval(state.turnTimerInterval); state.turnTimerInterval = null; }
   if (state.winnerCelebrationInterval) { clearInterval(state.winnerCelebrationInterval); state.winnerCelebrationInterval = null; }
-  state.rolling = false;
-  state.localAnimating = false;
-  state.autoHandlingTurn = false;
+  state.rolling = false; state.localAnimating = false; state.autoHandlingTurn = false;
   SoundFX.stopAllMusic();
 }
 
@@ -1129,9 +1403,7 @@ function subscribeToRoom(code) {
       document.getElementById("winnerModal").classList.remove("show");
       document.getElementById("gameApp").style.display = "none";
       document.getElementById("startScreen").style.display = "flex";
-      state.roomCode = "";
-      state.roomData = null;
-      updateLobbyUI();
+      state.roomCode = ""; state.roomData = null; updateLobbyUI();
       return;
     }
     const d = snap.val();
@@ -1140,6 +1412,17 @@ function subscribeToRoom(code) {
       const mine = Object.entries(d.players).find(([, p]) => p?.uid === state.userUid);
       if (mine) state.myColor = mine[0];
     }
+    if (d.status === "cancelled") {
+      cleanupRoomListeners();
+      try { localStorage.removeItem(STORAGE_KEYS.ACTIVE_ROOM); } catch (_) {}
+      document.getElementById("matchOverlay").classList.remove("show");
+      document.getElementById("winnerModal").classList.remove("show");
+      document.getElementById("gameApp").style.display = "none";
+      document.getElementById("startScreen").style.display = "flex";
+      state.roomCode = ""; state.roomData = null; updateLobbyUI();
+      showToast("ℹ️ রুম বাতিল হয়েছে, টাকা ফেরত দেওয়া হয়েছে");
+      return;
+    }
     if (d.status === "waiting") renderWaitingRoomOverlay(d);
     else {
       document.getElementById("matchOverlay").classList.remove("show");
@@ -1147,18 +1430,18 @@ function subscribeToRoom(code) {
       syncBoardFromRemote(d);
     }
   });
+
   state.expiryInterval = setInterval(async () => {
     const d = state.roomData;
     if (!d || d.status !== "waiting") return;
     const rem = (d.expiresAt || 0) - Date.now();
-    if (rem <= 0) {
-      clearInterval(state.expiryInterval);
-      await refundMySeatAndRemoveIfHost(code, d);
-    } else {
+    if (rem <= 0) { clearInterval(state.expiryInterval); await handleRoomExpired(code, d); }
+    else {
       const m = Math.floor(rem / 60000), s = Math.floor((rem % 60000) / 1000);
       document.getElementById("roomTimerPill").textContent = `⏳ সময় বাকি: ${String(m).padStart(2,"0")}:${String(s).padStart(2,"0")}`;
     }
   }, 1000);
+
   state.turnTimerInterval = setInterval(() => updateTurnCountdownAndAutoPlay(), 500);
 }
 
@@ -1166,7 +1449,8 @@ function renderWaitingRoomOverlay(d) {
   document.getElementById("displayRoomCode").textContent = d.code;
   const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
   const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
-  document.getElementById("waitingCountText").textContent = `যুক্ত খেলোয়াড়: ${Object.keys(d.players || {}).length} / ${d.maxPlayers} জন • জয়ী: ${formatTk(econ.winnerPrize)}`;
+  document.getElementById("waitingCountText").textContent =
+    `যুক্ত খেলোয়াড়: ${Object.keys(d.players || {}).length} / ${d.maxPlayers} জন • জয়ী: ${formatTk(econ.winnerPrize)}`;
   const wrap = document.getElementById("matchSlots");
   wrap.innerHTML = seats.map(c => {
     const p = d.players?.[c];
@@ -1185,8 +1469,7 @@ function enterActiveGameBoard(d) {
   const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
   document.getElementById("bannerRoomCode").textContent = `রুম: ${d.code}`;
   document.getElementById("bannerWinAmt").textContent = `🏆 ${formatTk(econ.winnerPrize)}`;
-  buildBoard();
-  buildMain3DCube();
+  buildBoard(); buildMain3DCube();
   createTokens(d.seatsOrder || playersForCount(d.maxPlayers || 2));
   if (state.music) SoundFX.syncBackgroundMusic();
 }
@@ -1196,9 +1479,7 @@ function buildBoard() {
   board.querySelectorAll(".cell").forEach(c => c.remove());
   PATH.forEach(([r, c], idx) => {
     const cell = document.createElement("div");
-    cell.className = "cell";
-    cell.style.gridRow = r + 1;
-    cell.style.gridColumn = c + 1;
+    cell.className = "cell"; cell.style.gridRow = r + 1; cell.style.gridColumn = c + 1;
     if (SAFE.has(idx)) {
       cell.classList.add("starCell");
       cell.innerHTML = `<svg class="starSvg" viewBox="0 0 24 24" fill="#64748b"><polygon points="12,2 15.1,8.2 22,9.2 17,14 18.2,21 12,17.7 5.8,21 7,14 2,9.2 8.9,8.2"/></svg>`;
@@ -1212,8 +1493,7 @@ function buildBoard() {
   ["R","G","Y","B"].forEach(k => HOME_LANE[k].forEach(([r,c]) => {
     const cell = document.createElement("div");
     cell.className = `cell lane ${COLORS[k].cls}`;
-    cell.style.gridRow = r + 1;
-    cell.style.gridColumn = c + 1;
+    cell.style.gridRow = r + 1; cell.style.gridColumn = c + 1;
     board.appendChild(cell);
   }));
 }
@@ -1224,8 +1504,7 @@ function createTokens(seats) {
   seats.forEach(p => {
     for (let i = 0; i < 4; i++) {
       const t = document.createElement("div");
-      t.className = `token ${COLORS[p].cls}`;
-      t.id = `token-${p}-${i}`;
+      t.className = `token ${COLORS[p].cls}`; t.id = `token-${p}-${i}`;
       t.innerHTML = getCachedPinSvg(p);
       t.addEventListener("click", () => onTokenClicked(p, i));
       board.appendChild(t);
@@ -1240,8 +1519,7 @@ function canMove(map, p, i, roll) {
   return v === -1 ? roll === 6 : (v + roll <= FINISH_STEP);
 }
 function getMovableTokens(map, p, roll) {
-  const r = [];
-  for (let i = 0; i < 4; i++) if (canMove(map, p, i, roll)) r.push(i);
+  const r = []; for (let i = 0; i < 4; i++) if (canMove(map, p, i, roll)) r.push(i);
   return r;
 }
 function willCutAtProgress(map, seats, p, nextVal) {
@@ -1270,29 +1548,12 @@ function getCoordForProgress(p, i, val) {
   return { x: ((col + 0.5) * w) / 15, y: ((row + 0.64) * h) / 15 };
 }
 
-function updateSeatStrip(d, activeColor) {
-  const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
-  const strip = document.getElementById("seatStrip");
-  if (!strip) return;
-  if (seats.length <= 2) { strip.style.display = "none"; return; }
-  strip.style.display = "flex";
-  strip.innerHTML = seats.map(c => {
-    const p = d.players?.[c];
-    const homeCnt = (d.tokens?.[c] || []).filter(v => v === FINISH_STEP).length;
-    const isAct = c === activeColor && d.status === "playing";
-    return `<div class="seatChip ${isAct ? "active" : ""}">
-      <span class="seatDot" style="background:${COLORS[c].color}"></span>
-      <span>${p?.name || COLORS[c].name}</span>
-      <span>(${homeCnt}/4)</span>
-    </div>`;
-  }).join("");
-}
-
 function updateBottomDockLabels(d, remSec = 15) {
   const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
   const activeColor = seats[d.turn || 0];
   const leftC = seats.includes(state.myColor) ? state.myColor : seats[0];
-  const rightC = seats.find(c => c !== leftC && c === activeColor) || seats.find(c => c !== leftC) || leftC;
+  const rightC = seats.find(c => c !== leftC) || leftC;
+
   if (state.lastDockLeftColor !== leftC) {
     document.getElementById("dockLeftPin").innerHTML = getCachedPinSvg(leftC);
     state.lastDockLeftColor = leftC;
@@ -1301,24 +1562,27 @@ function updateBottomDockLabels(d, remSec = 15) {
     document.getElementById("dockRightPin").innerHTML = getCachedPinSvg(rightC);
     state.lastDockRightColor = rightC;
   }
+
   const lHome = (d.tokens?.[leftC] || []).filter(v => v === FINISH_STEP).length;
   const rHome = (d.tokens?.[rightC] || []).filter(v => v === FINISH_STEP).length;
   document.getElementById("dockLeftName").textContent = `${d.players?.[leftC]?.name || COLORS[leftC].name} (${COLORS[leftC].name})`;
   document.getElementById("dockRightName").textContent = `${d.players?.[rightC]?.name || COLORS[rightC].name} (${COLORS[rightC].name})`;
   document.getElementById("dockLeftMeta").textContent = `${lHome}/4 • ${activeColor === leftC ? `${remSec}s` : "অপেক্ষা"}`;
   document.getElementById("dockRightMeta").textContent = `${rHome}/4 • ${activeColor === rightC ? `${remSec}s` : "চাল"}`;
+
   const ls = document.getElementById("dockLeftSide"), rs = document.getElementById("dockRightSide");
   ls.classList.toggle("activeSide", activeColor === leftC && d.status === "playing");
   ls.style.setProperty("--side-color", COLORS[leftC].color);
   rs.classList.toggle("activeSide", activeColor === rightC && d.status === "playing");
   rs.style.setProperty("--side-color", COLORS[rightC].color);
-  updateSeatStrip(d, activeColor);
 }
 
 function syncBoardFromRemote(d) {
   const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
   const activeColor = seats[d.turn || 0];
   const isMyTurn = activeColor === state.myColor && d.status === "playing";
+  state.actionSeq = Math.max(state.actionSeq, Number(d.actionSeq) || 0);
+
   if (d.actionId && d.actionId !== state.lastProcessedActionId) {
     state.lastProcessedActionId = d.actionId;
     state.lastTickSecond = -1;
@@ -1329,6 +1593,16 @@ function syncBoardFromRemote(d) {
       document.getElementById("historyTickerText").textContent = d.lastAction;
     }
   }
+  if (d.lastEmote?.id && d.lastEmote.id !== state.lastProcessedEmoteId) {
+    state.lastProcessedEmoteId = d.lastEmote.id;
+    SoundFX.play("emote");
+    const et = document.getElementById("emoteToast");
+    et.textContent = `${d.players?.[d.lastEmote.color]?.name || "খেলোয়াড়"}: ${d.lastEmote.text}`;
+    et.classList.add("show");
+    clearTimeout(window.__emTimer);
+    window.__emTimer = setTimeout(() => et.classList.remove("show"), 2000);
+  }
+
   ["R","G","Y","B"].forEach(c => document.getElementById(`homeBox-${c}`)?.classList.toggle("activeHome", c === activeColor && d.status === "playing"));
   updateBottomDockLabels(d);
   document.getElementById("centerDiceStage")?.classList.toggle("canRollStage", isMyTurn && !d.hasRolled && !state.rolling);
@@ -1344,44 +1618,20 @@ function syncBoardFromRemote(d) {
       const pt = getCoordForProgress(state.myColor, idx, nextVal);
       const mk = document.createElement("div");
       mk.className = "destMarker" + (willCutAtProgress(d.tokens, seats, state.myColor, nextVal) ? " cutThreat" : "");
-      mk.style.left = `${pt.x}px`;
-      mk.style.top = `${pt.y}px`;
+      mk.style.left = `${pt.x}px`; mk.style.top = `${pt.y}px`;
       mk.style.setProperty("--dest-color", COLORS[state.myColor].color);
       prevLayer.appendChild(mk);
     });
   }
 
-  const stackGroups = {};
-  seats.forEach(p => {
-    for (let i = 0; i < 4; i++) {
-      const v = d.tokens?.[p]?.[i];
-      if (typeof v === "number" && v >= 0 && v < FINISH_STEP) {
-        const key = v <= 50 ? `M_${getMainTrackGlobalIndex(p, v)}` : `H_${p}_${v}`;
-        (stackGroups[key] = stackGroups[key] || []).push(`${p}-${i}`);
-      }
-    }
-  });
-
   seats.forEach(p => {
     for (let i = 0; i < 4; i++) {
       const el = document.getElementById(`token-${p}-${i}`);
-      if (!el || !d.tokens?.[p] || el.classList.contains("hop")) continue;
-      const v = d.tokens[p][i];
-      const pt = getCoordForProgress(p, i, v);
-      let dx = 0, dy = 0;
-      if (typeof v === "number" && v >= 0 && v < FINISH_STEP) {
-        const key = v <= 50 ? `M_${getMainTrackGlobalIndex(p, v)}` : `H_${p}_${v}`;
-        const grp = stackGroups[key] || [];
-        const posIdx = grp.indexOf(`${p}-${i}`);
-        if (grp.length > 1 && posIdx >= 0) {
-          const offsets = [[-5,-2],[5,-2],[-5,3],[5,3]];
-          [dx, dy] = offsets[posIdx % offsets.length];
-        }
-      }
-      el.style.left = `${pt.x + dx}px`;
-      el.style.top = `${pt.y + dy}px`;
+      if (!el || !d.tokens?.[p] || el.classList.contains("retreatHop")) continue;
+      const pt = getCoordForProgress(p, i, d.tokens[p][i]);
+      el.style.left = `${pt.x}px`; el.style.top = `${pt.y}px`;
       el.classList.toggle("movable", p === activeColor && valid.has(i));
-      el.classList.toggle("dimmed", isMyTurn && d.hasRolled && p === activeColor && !valid.has(i) && v !== FINISH_STEP);
+      el.classList.toggle("dimmed", isMyTurn && d.hasRolled && p === activeColor && !valid.has(i) && d.tokens[p][i] !== FINISH_STEP);
     }
   });
 
@@ -1404,8 +1654,7 @@ async function updateTurnCountdownAndAutoPlay() {
   }
   updateBottomDockLabels(d, remSec);
   if (remSec <= 4 && remSec > 0 && remSec !== state.lastTickSecond && activeColor === state.myColor) {
-    state.lastTickSecond = remSec;
-    SoundFX.play("tick");
+    state.lastTickSecond = remSec; SoundFX.play("tick");
   }
   if (remMs === 0 && (activeColor === state.myColor || (d.hostUid === state.userUid && Date.now() - deadline > 1500)) && !state.rolling && !state.localAnimating && !state.autoHandlingTurn) {
     state.autoHandlingTurn = true;
@@ -1414,13 +1663,13 @@ async function updateTurnCountdownAndAutoPlay() {
       const strikes = (Number(pObj.autoStrikes) || 0) + 1;
       if (strikes >= MAX_AUTO_STRIKES) {
         const winC = seats.find(c => c !== activeColor && d.players?.[c]) || seats[0];
+        const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
         await update(ref(db, `rooms/${state.roomCode}`), {
-          status: "finished",
-          winnerColor: winC,
-          winnerUid: d.players?.[winC]?.uid || "",
+          status: "finished", finishedAt: Date.now(), winnerColor: winC,
+          winnerUid: d.players?.[winC]?.uid || "", prizePool: econ.winnerPrize,
+          actionSeq: (Number(d.actionSeq) || 0) + 1,
           lastAction: `${pObj.name} নিষ্ক্রিয় থাকায় ${d.players?.[winC]?.name || "প্রতিপক্ষ"} জয়ী!`,
-          soundEvent: "winner",
-          actionId: `to_${Date.now()}`
+          soundEvent: "winner", actionId: `to_${Date.now()}`
         });
         return;
       }
@@ -1431,9 +1680,7 @@ async function updateTurnCountdownAndAutoPlay() {
         const legal = getMovableTokens(lat.tokens || {}, activeColor, lat.dice);
         if (legal.length) await executeMultiplayerMove(activeColor, legal[0], lat.dice);
       }
-    } finally {
-      state.autoHandlingTurn = false;
-    }
+    } finally { state.autoHandlingTurn = false; }
   }
 }
 
@@ -1443,48 +1690,63 @@ async function rollDiceMultiplayer(isAuto = false, overrideColor = null) {
   const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
   const actor = overrideColor || state.myColor;
   if (seats[d.turn || 0] !== actor) return;
+
   state.rolling = true;
   try {
     const roll = 1 + Math.floor(Math.random() * 6);
     await animatePhysics3DDiceRoll(roll);
     triggerVibration(roll === 6 ? [20, 15, 25] : 12);
+
+    const expectedSeq = Number(d.actionSeq) || 0;
     const streak = roll === 6 ? (Number(d.sixStreak) || 0) + 1 : 0;
     const name = d.players?.[actor]?.name || COLORS[actor].name;
-    if (roll === 6 && streak >= 3) {
-      await update(ref(db, `rooms/${state.roomCode}`), {
-        dice: roll, sixStreak: 0, hasRolled: false,
-        turn: ((d.turn || 0) + 1) % seats.length,
-        turnDeadline: Date.now() + TURN_DURATION_MS,
-        lastAction: `${name}-এর টানা ৩টি ৬ — চাল বাতিল`,
-        soundEvent: "turn_chime", actionId: `3s_${Date.now()}`
-      });
-      return;
-    }
-    const legal = getMovableTokens(d.tokens || {}, actor, roll);
-    if (!legal.length) {
-      await update(ref(db, `rooms/${state.roomCode}`), {
-        dice: roll, sixStreak: roll === 6 ? streak : 0, hasRolled: false,
-        turn: roll === 6 ? (d.turn || 0) : ((d.turn || 0) + 1) % seats.length,
-        turnDeadline: Date.now() + TURN_DURATION_MS,
-        lastAction: `${name}: ${roll} এসেছে`,
-        soundEvent: roll === 6 ? "six" : "turn_chime", actionId: `nm_${Date.now()}`
-      });
-      return;
-    }
-    await update(ref(db, `rooms/${state.roomCode}`), {
-      dice: roll, sixStreak: streak, hasRolled: true,
-      turnDeadline: Date.now() + TURN_DURATION_MS,
-      lastAction: `${name}: পাশায় ${roll} উঠেছে`,
-      soundEvent: roll === 6 ? "six" : "dice_land", actionId: `rl_${Date.now()}`
+    let committed = false;
+
+    const tx = await runTransaction(ref(db, `rooms/${state.roomCode}`), (cur) => {
+      if (!cur || cur.status !== "playing" || cur.hasRolled) return cur;
+      const cSeats = cur.seatsOrder || seats;
+      if (cSeats[cur.turn || 0] !== actor) return cur;
+      if (expectedSeq && (Number(cur.actionSeq) || 0) !== expectedSeq) return cur;
+
+      cur.actionSeq = (Number(cur.actionSeq) || 0) + 1;
+      cur.dice = roll;
+      cur.turnDeadline = Date.now() + TURN_DURATION_MS;
+      if (roll === 6 && streak >= 3) {
+        cur.sixStreak = 0;
+        cur.hasRolled = false;
+        cur.turn = ((cur.turn || 0) + 1) % cSeats.length;
+        cur.lastAction = `${name}-এর টানা ৩টি ৬ — চাল বাতিল`;
+        cur.soundEvent = "turn_chime";
+      } else {
+        const legal = getMovableTokens(cur.tokens || {}, actor, roll);
+        if (!legal.length) {
+          cur.sixStreak = roll === 6 ? streak : 0;
+          cur.hasRolled = false;
+          cur.turn = roll === 6 ? (cur.turn || 0) : ((cur.turn || 0) + 1) % cSeats.length;
+          cur.lastAction = `${name}: ${roll} এসেছে`;
+          cur.soundEvent = roll === 6 ? "six" : "turn_chime";
+        } else {
+          cur.sixStreak = streak;
+          cur.hasRolled = true;
+          cur.lastAction = `${name}: পাশায় ${roll} উঠেছে`;
+          cur.soundEvent = roll === 6 ? "six" : "dice_land";
+        }
+      }
+      cur.actionId = `rl_${cur.actionSeq}_${Date.now()}`;
+      committed = true;
+      return cur;
     });
-    if (!isAuto && legal.length === 1 && actor === state.myColor) {
-      await wait(80);
-      state.rolling = false;
-      await executeMultiplayerMove(actor, legal[0], roll);
+
+    if (!tx.committed || !committed) return;
+    const latest = tx.snapshot.val();
+    if (!isAuto && latest?.hasRolled && actor === state.myColor) {
+      const legal = getMovableTokens(latest.tokens || {}, actor, latest.dice);
+      if (legal.length === 1) {
+        await wait(80); state.rolling = false;
+        await executeMultiplayerMove(actor, legal[0], latest.dice);
+      }
     }
-  } finally {
-    state.rolling = false;
-  }
+  } finally { state.rolling = false; }
 }
 
 async function onTokenClicked(p, i) {
@@ -1497,31 +1759,26 @@ async function onTokenClicked(p, i) {
 }
 
 async function executeMultiplayerMove(p, i, roll) {
-  const d = state.roomData;
-  if (!d || state.localAnimating) return;
+  const d = state.roomData; if (!d || state.localAnimating) return;
   state.localAnimating = true;
   const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
   const tokensCopy = JSON.parse(JSON.stringify(d.tokens || {}));
   const prev = tokensCopy[p][i];
   const name = d.players?.[p]?.name || COLORS[p].name;
+  const capturedTargets = [];
   try {
     let soundEvent = "turn_chime", actionText = `${name} চাল দিয়েছেন`, didCapture = false;
     if (prev === -1) {
       tokensCopy[p][i] = 0;
       const pt = getCoordForProgress(p, i, 0);
       spawnBurstAt(pt.x, pt.y, COLORS[p].color, 8);
-      soundEvent = "token_out";
-      SoundFX.play("token_out");
+      soundEvent = "token_out"; SoundFX.play("token_out");
     } else {
       for (let s = 1; s <= roll; s++) {
         tokensCopy[p][i] += 1;
         const pt = getCoordForProgress(p, i, tokensCopy[p][i]);
         const el = document.getElementById(`token-${p}-${i}`);
-        if (el) {
-          el.style.left = `${pt.x}px`;
-          el.style.top = `${pt.y}px`;
-          el.classList.add("hop");
-        }
+        if (el) { el.style.left = `${pt.x}px`; el.style.top = `${pt.y}px`; el.classList.add("hop"); }
         SoundFX.play("token_move");
         await wait(38);
         if (el) el.classList.remove("hop");
@@ -1535,87 +1792,104 @@ async function executeMultiplayerMove(p, i, roll) {
         for (let j = 0; j < 4; j++) {
           const ov = tokensCopy[o][j];
           if (ov >= 0 && ov <= 50 && getMainTrackGlobalIndex(o, ov) === gPos) {
-            tokensCopy[o][j] = -1;
-            didCapture = true;
+            tokensCopy[o][j] = -1; didCapture = true;
+            capturedTargets.push([o, j]);
           }
         }
       });
       if (didCapture) {
-        soundEvent = "capture";
-        actionText = `${name} প্রতিপক্ষের গুটি কেটেছেন!`;
-        SoundFX.play("capture");
-        shakeBoardFrame();
+        soundEvent = "capture"; actionText = `${name} প্রতিপক্ষের গুটি কেটেছেন!`;
+        SoundFX.play("capture"); shakeBoardFrame();
+        capturedTargets.forEach(([o, j]) => {
+          const el = document.getElementById(`token-${o}-${j}`);
+          if (el) { el.classList.add("retreatHop"); setTimeout(() => el.classList.remove("retreatHop"), 280); }
+        });
       }
     }
     const isWin = tokensCopy[p].every(v => v === FINISH_STEP);
-    if (isWin) {
-      const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
-      await update(ref(db, `rooms/${state.roomCode}`), {
-        tokens: tokensCopy, hasRolled: false, status: "finished",
-        winnerColor: p, winnerUid: d.players?.[p]?.uid || state.userUid,
-        prizePool: econ.winnerPrize, lastAction: `🏆 ${name} বিজয়ী হয়েছেন!`,
-        soundEvent: "winner", actionId: `win_${Date.now()}`
-      });
-      return;
-    }
-    const bonus = roll === 6 || didCapture || after === FINISH_STEP;
-    await update(ref(db, `rooms/${state.roomCode}`), {
-      tokens: tokensCopy, hasRolled: false,
-      sixStreak: bonus ? (d.sixStreak || 0) : 0,
-      turn: bonus ? (d.turn || 0) : ((d.turn || 0) + 1) % seats.length,
-      turnDeadline: Date.now() + TURN_DURATION_MS,
-      lastAction: actionText, soundEvent, actionId: `mv_${Date.now()}`
+    const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
+    const expectedSeq = Number(d.actionSeq) || 0;
+
+    await runTransaction(ref(db, `rooms/${state.roomCode}`), (cur) => {
+      if (!cur || cur.status !== "playing" || !cur.hasRolled) return cur;
+      const cSeats = cur.seatsOrder || seats;
+      if (cSeats[cur.turn || 0] !== p) return cur;
+      if (expectedSeq && (Number(cur.actionSeq) || 0) !== expectedSeq) return cur;
+
+      cur.tokens = tokensCopy;
+      cur.hasRolled = false;
+      cur.actionSeq = (Number(cur.actionSeq) || 0) + 1;
+      cur.turnDeadline = Date.now() + TURN_DURATION_MS;
+      if (isWin) {
+        cur.status = "finished";
+        cur.finishedAt = Date.now();
+        cur.winnerColor = p;
+        cur.winnerUid = cur.players?.[p]?.uid || state.userUid;
+        cur.prizePool = econ.winnerPrize;
+        cur.lastAction = `🏆 ${name} বিজয়ী হয়েছেন!`;
+        cur.soundEvent = "winner";
+      } else {
+        const bonus = roll === 6 || didCapture || after === FINISH_STEP;
+        cur.sixStreak = bonus ? (cur.sixStreak || 0) : 0;
+        cur.turn = bonus ? (cur.turn || 0) : ((cur.turn || 0) + 1) % cSeats.length;
+        cur.lastAction = actionText;
+        cur.soundEvent = soundEvent;
+      }
+      cur.actionId = `mv_${cur.actionSeq}_${Date.now()}`;
+      return cur;
     });
-  } finally {
-    state.localAnimating = false;
-  }
+  } finally { state.localAnimating = false; }
 }
 
 async function finishAndReturnLobby(codeToClear, autoRematch = false) {
   if (state.winnerCelebrationInterval) clearInterval(state.winnerCelebrationInterval);
+  const rematchStake = state.roomData?.stake ?? state.betAmount;
+  const rematchCount = state.roomData?.maxPlayers ?? state.playerCount;
   document.getElementById("winnerModal").classList.remove("show");
   document.getElementById("confettiLayer").innerHTML = "";
   try { localStorage.removeItem(STORAGE_KEYS.ACTIVE_ROOM); } catch (_) {}
-  if (codeToClear && state.roomData?.hostUid === state.userUid) {
-    try { await remove(ref(db, `rooms/${codeToClear}`)); } catch (_) {}
+  if (codeToClear) {
+    try {
+      const snap = await get(ref(db, `rooms/${codeToClear}`));
+      if (snap.exists()) {
+        const r = snap.val();
+        const age = Date.now() - (r.finishedAt || r.createdAt || 0);
+        if (r.status === "finished" && age > ROOM_RETENTION_MS) {
+          await update(ref(db, `rooms/${codeToClear}`), { status: "archived" });
+        }
+      }
+    } catch (_) {}
   }
   cleanupRoomListeners();
   document.getElementById("gameApp").style.display = "none";
   document.getElementById("startScreen").style.display = "flex";
-  state.roomCode = "";
-  state.roomData = null;
-  state.leavingMatch = false;
-  updateLobbyUI();
-  if (autoRematch) createMultiplayerRoom();
+  state.roomCode = ""; state.roomData = null; updateLobbyUI();
+  if (autoRematch) await createMultiplayerRoom(rematchStake, rematchCount);
 }
 
 async function handleMatchFinished(d) {
   if (state.winnerHandledForRoom === d.code) return;
   state.winnerHandledForRoom = d.code;
   const winC = d.winnerColor;
-  const winP = d.players?.[winC] || { name: COLORS[winC]?.name || "বিজয়ী", uid: "" };
+  const winP = d.players?.[winC] || { name: COLORS[winC].name, uid: "" };
   const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
   const isMe = winC === state.myColor;
-  const txId = `win_${d.code}_${winP.uid || winC}`;
 
-  if (isMe && !hasCreditedTx(txId)) {
-    markCreditedTx(txId);
-    const ok = await updateRemoteUserBalance(state.userUid, econ.winnerPrize, `match_win_${d.code}`, { lastWinTxId: txId });
-    if (ok) {
-      state.wallet += econ.winnerPrize;
+  if (isMe && state.rewardCreditedForRoom !== d.code) {
+    state.rewardCreditedForRoom = d.code;
+    const txId = `win_${d.code}_${state.userUid}`;
+    const res = await applyIdempotentBalanceDelta(state.userUid, txId, econ.winnerPrize, `match_win_${d.code}`, { roomCode: d.code });
+    if (res.applied) {
+      state.wallet = res.balanceAfter;
       saveWalletLocal();
+      await recordAdminFeeLedger(d.code, econ, "match_finished");
+      postToMyProfit({ type: "MY_PROFIT_REWARD_BALANCE", amount: econ.winnerPrize, newBalance: state.wallet, roomCode: d.code, uid: state.userUid, txId });
     }
-    postToMyProfit({ type: "MY_PROFIT_REWARD_BALANCE", amount: econ.winnerPrize, newBalance: state.wallet, roomCode: d.code, uid: state.userUid, txId });
   }
-
   saveMatchHistory({
-    txId,
-    code: d.code,
-    stake: econ.stake,
-    prize: econ.winnerPrize,
-    winnerName: winP.name,
-    isWin: isMe,
-    date: new Date().toLocaleDateString("bn-BD")
+    txId: `hist_${d.code}_${state.userUid}`,
+    code: d.code, stake: econ.stake, prize: econ.winnerPrize,
+    winnerName: winP.name, isWin: isMe, date: new Date().toLocaleDateString("bn-BD")
   });
 
   document.getElementById("winHeading").textContent = `🏆 ${winP.name} বিজয়ী!`;
@@ -1623,8 +1897,7 @@ async function handleMatchFinished(d) {
   document.getElementById("winnerPrizeAmt").textContent = formatTk(econ.winnerPrize);
   document.getElementById("winnerFeeBreakdownText").textContent = `মোট পুল: ${formatTk(econ.grossPool)} • ফি (${econ.feePct}%): ${formatTk(econ.adminFeeAmount)}`;
   document.getElementById("winnerModal").classList.add("show");
-  SoundFX.play("winner");
-  launchConfetti(WINNER_CELEBRATION_MS);
+  SoundFX.play("winner"); launchConfetti(WINNER_CELEBRATION_MS);
 
   const t0 = Date.now();
   state.winnerCelebrationInterval = setInterval(async () => {
@@ -1651,32 +1924,29 @@ function bindEvents() {
   document.querySelectorAll("#betGrid .betBtn").forEach(b => b.addEventListener("click", () => {
     SoundFX.play("click");
     document.querySelectorAll("#betGrid .betBtn").forEach(x => x.classList.remove("active"));
-    document.getElementById("customBetRow").classList.remove("activeCustom");
     b.classList.add("active");
     document.getElementById("customBetInput").value = "";
-    state.betAmount = parseInt(b.dataset.bet, 10) || 100;
+    state.betAmount = normalizeStake(b.dataset.bet);
     updateLobbyUI();
   }));
-
-  const customInp = document.getElementById("customBetInput");
-  customInp.addEventListener("input", e => {
-    const raw = String(e.target.value || "").trim();
-    if (!raw) {
-      document.getElementById("customBetRow").classList.remove("activeCustom");
-      const activePreset = document.querySelector("#betGrid .betBtn.active");
-      state.betAmount = activePreset ? (parseInt(activePreset.dataset.bet, 10) || 100) : 100;
-      updateLobbyUI();
-      return;
-    }
+  document.getElementById("customBetInput").addEventListener("input", e => {
+    const raw = String(e.target.value || "").replace(/[^0-9]/g, "");
+    if (!raw) return;
     const v = parseInt(raw, 10);
-    if (!Number.isNaN(v) && v > 0) {
+    if (!Number.isNaN(v) && v >= MIN_STAKE && v <= MAX_STAKE) {
       document.querySelectorAll("#betGrid .betBtn").forEach(x => x.classList.remove("active"));
-      document.getElementById("customBetRow").classList.add("activeCustom");
-      state.betAmount = Math.max(MIN_BET, Math.min(MAX_BET, v));
+      state.betAmount = v;
       updateLobbyUI();
     }
   });
-
+  document.getElementById("customBetInput").addEventListener("blur", e => {
+    const raw = String(e.target.value || "").trim();
+    if (!raw) return;
+    const clamped = normalizeStake(raw);
+    e.target.value = String(clamped);
+    state.betAmount = clamped;
+    updateLobbyUI();
+  });
   document.querySelectorAll("#playerCountRow .pCountBtn").forEach(b => b.addEventListener("click", () => {
     SoundFX.play("click");
     document.querySelectorAll("#playerCountRow .pCountBtn").forEach(x => x.classList.remove("active"));
@@ -1694,18 +1964,19 @@ function bindEvents() {
     if (navigator.share) navigator.share({ title: "REAL LUDO", text: msg }).catch(() => copyTextSafe(msg, "📋 কপি হয়েছে"));
     else copyTextSafe(msg, "📋 কপি হয়েছে");
   });
-
   document.getElementById("cancelRoomBtn").addEventListener("click", async () => {
-    await refundMySeatAndRemoveIfHost(state.roomCode, state.roomData);
+    if (state.roomData?.hostUid === state.userUid) await handleRoomExpired(state.roomCode, state.roomData);
     try { localStorage.removeItem(STORAGE_KEYS.ACTIVE_ROOM); } catch (_) {}
     cleanupRoomListeners();
     document.getElementById("matchOverlay").classList.remove("show");
     state.roomCode = "";
-    state.roomData = null;
-    updateLobbyUI();
   });
 
   document.getElementById("centerDiceStage").addEventListener("click", () => rollDiceMultiplayer(false));
+  document.querySelectorAll("#quickActionStrip .emoteBtn").forEach(b => b.addEventListener("click", async () => {
+    if (state.roomCode) await update(ref(db, `rooms/${state.roomCode}`), { lastEmote: { id: `e_${Date.now()}`, color: state.myColor, text: b.dataset.emote } }).catch(() => {});
+  }));
+
   document.getElementById("openGearSettingsBtn").addEventListener("click", () => { syncGearButtons(); document.getElementById("gearSettingsModal").classList.add("show"); });
   document.getElementById("openLobbySettingsBtn").addEventListener("click", () => { syncGearButtons(); document.getElementById("gearSettingsModal").classList.add("show"); });
   document.getElementById("closeGearSettingsBtn").addEventListener("click", () => document.getElementById("gearSettingsModal").classList.remove("show"));
@@ -1714,58 +1985,53 @@ function bindEvents() {
   document.getElementById("gearSoundToggle").addEventListener("click", () => { state.sound = !state.sound; localStorage.setItem(STORAGE_KEYS.SOUND, state.sound ? "1" : "0"); syncGearButtons(); });
   document.getElementById("gearVibToggle").addEventListener("click", () => { state.vibration = !state.vibration; localStorage.setItem(STORAGE_KEYS.VIB, state.vibration ? "1" : "0"); syncGearButtons(); });
   document.getElementById("soundVolumeSlider").addEventListener("input", e => { state.volume = (parseInt(e.target.value,10)||0)/100; localStorage.setItem(STORAGE_KEYS.VOLUME, String(state.volume)); syncGearButtons(); });
+
   document.getElementById("openHistoryBtn").addEventListener("click", () => { renderMatchHistory(); document.getElementById("historyModal").classList.add("show"); });
   document.getElementById("closeHistoryBtn").addEventListener("click", () => document.getElementById("historyModal").classList.remove("show"));
-  document.getElementById("openDepositModalBtn").addEventListener("click", () => document.getElementById("depositModal").classList.add("show"));
+  document.getElementById("openDepositModalBtn").addEventListener("click", () => openDepositModal(state.betAmount));
   document.getElementById("closeDepositModalBtn").addEventListener("click", () => document.getElementById("depositModal").classList.remove("show"));
-  document.getElementById("goMyProfitDepositBtn").addEventListener("click", () => postToMyProfit({ type: "MY_PROFIT_OPEN_DEPOSIT", requiredAmount: state.betAmount, currentBalance: state.wallet, uid: state.userUid }));
+  document.getElementById("goMyProfitDepositBtn").addEventListener("click", () => {
+    postToMyProfit({ type: "MY_PROFIT_OPEN_DEPOSIT", requiredAmount: state.betAmount, currentBalance: state.wallet, uid: state.userUid });
+    showToast("📲 মাই প্রফিট অ্যাপে ডিপোজিট অনুরোধ পাঠানো হয়েছে");
+  });
 
   document.getElementById("leaveMatchBtn").addEventListener("click", () => document.getElementById("leaveModal").classList.add("show"));
   document.getElementById("cancelLeaveBtn").addEventListener("click", () => document.getElementById("leaveModal").classList.remove("show"));
   document.getElementById("confirmLeaveBtn").addEventListener("click", async () => {
-    if (state.leavingMatch) return;
-    state.leavingMatch = true;
     document.getElementById("leaveModal").classList.remove("show");
-    const code = state.roomCode;
     const d = state.roomData;
+    const code = state.roomCode;
     if (d && d.status === "playing" && code) {
       const seats = d.seatsOrder || playersForCount(d.maxPlayers || 2);
-      const winC = seats.find(c => c !== state.myColor && d.players?.[c]) || seats[0];
+      const activeOthers = seats.filter(c => c !== state.myColor && d.players?.[c] && (d.players[c].autoStrikes || 0) < MAX_AUTO_STRIKES);
+      const winC = activeOthers[0] || seats.find(c => c !== state.myColor && d.players?.[c]) || seats[0];
+      const econ = calcMatchEconomics(d.stake, d.maxPlayers, getEffectiveFeePercent(d));
       await update(ref(db, `rooms/${code}`), {
-        status: "finished",
-        winnerColor: winC,
-        winnerUid: d.players?.[winC]?.uid || "",
-        lastAction: `প্রতিপক্ষ বের হয়ে যাওয়ায় বিজয়ী নির্ধারিত`,
-        soundEvent: "winner",
-        actionId: `lv_${Date.now()}`
+        status: "finished", finishedAt: Date.now(), winnerColor: winC,
+        winnerUid: d.players?.[winC]?.uid || "", prizePool: econ.winnerPrize,
+        actionSeq: (Number(d.actionSeq) || 0) + 1,
+        lastAction: `প্রতিপক্ষ বের হয়ে যাওয়ায় বিজয়ী নির্ধারিত`, soundEvent: "winner", actionId: `lv_${Date.now()}`
       }).catch(() => {});
     }
-    await finishAndReturnLobby(code, false);
+    await finishAndReturnLobby("", false);
   });
 
-  document.getElementById("winRematchBtn").addEventListener("click", () => {
-    const stake = Number(state.roomData?.stake) || state.betAmount;
-    const count = Number(state.roomData?.maxPlayers) || state.playerCount;
-    state.betAmount = stake;
-    state.playerCount = count;
-    finishAndReturnLobby(state.roomCode, true);
-  });
+  document.getElementById("winRematchBtn").addEventListener("click", () => finishAndReturnLobby(state.roomCode, true));
   document.getElementById("winPlayAgainBtn").addEventListener("click", () => finishAndReturnLobby(state.roomCode, false));
   window.addEventListener("pagehide", () => SoundFX.stopAllMusic());
+  window.addEventListener("resize", () => { if (state.roomData && document.getElementById("gameApp").style.display !== "none") syncBoardFromRemote(state.roomData); });
+  window.addEventListener("orientationchange", () => { setTimeout(() => { if (state.roomData && document.getElementById("gameApp").style.display !== "none") syncBoardFromRemote(state.roomData); }, 180); });
 }
 
 (function init() {
   state.userUid = getOrCreateUid();
   try {
-    const w = localStorage.getItem(STORAGE_KEYS.WALLET);
-    if (w) state.wallet = Math.max(0, Number(w));
-    const n = localStorage.getItem(STORAGE_KEYS.NAME);
-    if (n) state.username = n;
+    const w = localStorage.getItem(STORAGE_KEYS.WALLET); if (w) state.wallet = Math.max(0, Number(w));
+    const n = localStorage.getItem(STORAGE_KEYS.NAME); if (n) state.username = n;
     if (localStorage.getItem(STORAGE_KEYS.SOUND) === "0") state.sound = false;
     if (localStorage.getItem(STORAGE_KEYS.MUSIC) === "0") state.music = false;
     if (localStorage.getItem(STORAGE_KEYS.VIB) === "0") state.vibration = false;
-    const v = localStorage.getItem(STORAGE_KEYS.VOLUME);
-    if (v) state.volume = Math.max(0, Math.min(1, Number(v)));
+    const v = localStorage.getItem(STORAGE_KEYS.VOLUME); if (v) state.volume = Math.max(0, Math.min(1, Number(v)));
     applyTheme(localStorage.getItem(STORAGE_KEYS.THEME) || "default");
   } catch (_) {}
 
@@ -1779,7 +2045,7 @@ function bindEvents() {
     const active = localStorage.getItem(STORAGE_KEYS.ACTIVE_ROOM);
     if (active) {
       get(ref(db, `rooms/${active}`)).then(snap => {
-        if (snap.exists() && snap.val().status !== "finished") {
+        if (snap.exists() && snap.val().status !== "finished" && snap.val().status !== "cancelled" && snap.val().status !== "archived") {
           state.roomCode = active;
           subscribeToRoom(active);
           showToast("🔄 চলমান ম্যাচে রিকানেক্ট করা হয়েছে");
