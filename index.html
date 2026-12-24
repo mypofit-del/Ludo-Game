@@ -288,7 +288,6 @@ button{cursor:pointer;touch-action:manipulation;}
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getDatabase, ref, get, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
 
-// আপনার Render সার্ভার URL (আপডেট করা)
 const API_BASE = "https://ludo-server-code-1.onrender.com";
 
 const firebaseConfig = {
@@ -339,7 +338,7 @@ const CUBE_FACE_EULER = { 1:{x:0,y:0}, 6:{x:0,y:180}, 2:{x:0,y:-90}, 5:{x:0,y:90
 const FACE_PIPS = { 1:[4], 2:[2,6], 3:[2,4,6], 4:[0,2,6,8], 5:[0,2,4,6,8], 6:[0,2,3,5,6,8] };
 
 const state = {
-  userUid: "", username: "খেলোয়াড়", wallet: 0, betAmount: 100, playerCount: 2,
+  userUid: "", username: "খেলোয়াড়", wallet: 0, walletLoaded: false, betAmount: 100, playerCount: 2,
   adminFeePercent: DEFAULT_ADMIN_FEE_PERCENT, myColor: "R", roomCode: "",
   roomUnsubscribe: null, userUnsubscribe: null, expiryInterval: null,
   turnTimerInterval: null, winnerCelebrationInterval: null, roomData: null,
@@ -367,7 +366,7 @@ function calcMatchEconomics(bet, count, feeOverride = null) {
 }
 function formatTk(num) { return "৳" + Number(num || 0).toLocaleString("bn-BD"); }
 function wait(ms) { return new Promise(r => setTimeout(r, ms)); }
-function showToast(msg, ms = 2200) {
+function showToast(msg, ms = 2400) {
   const el = document.getElementById("toast"); el.textContent = msg; el.classList.add("show");
   clearTimeout(window.__ludoToast); window.__ludoToast = setTimeout(() => el.classList.remove("show"), ms);
 }
@@ -385,16 +384,25 @@ function applyTheme(t) {
   try { localStorage.setItem(STORAGE_KEYS.THEME, state.theme); } catch (_) {}
 }
 
-async function apiCall(path, body) {
+async function apiCall(path, body, retry = 1) {
   const base = API_BASE.replace(/\/+$/, "");
-  const res = await fetch(`${base}${path}`, {
-    method: "POST",
-    headers: { "Content-Type": "application/json" },
-    body: JSON.stringify(body)
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP_${res.status}`);
-  return data;
+  try {
+    const res = await fetch(`${base}${path}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(body)
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || data.ok === false) throw new Error(data.error || `HTTP_${res.status}`);
+    return data;
+  } catch (err) {
+    if (retry > 0) {
+      showToast("⏳ সার্ভার চালু হচ্ছে, আবার চেষ্টা করা হচ্ছে...", 2500);
+      await wait(2500);
+      return apiCall(path, body, retry - 1);
+    }
+    throw err;
+  }
 }
 
 function getOrCreateUid() {
@@ -416,7 +424,12 @@ function setupExternalIdentitySync() {
     const d = event?.data;
     if (!d || typeof d !== "object") return;
     if (["MY_PROFIT_USER_SYNC", "SYNC_USER"].includes(d.type)) {
-      if (d.uid) { state.userUid = String(d.uid); subscribeToUserBalance(state.userUid); }
+      if (d.uid && String(d.uid).trim() !== state.userUid) {
+        state.userUid = String(d.uid).trim();
+        state.walletLoaded = false;
+        try { localStorage.setItem(STORAGE_KEYS.UID, state.userUid); } catch (_) {}
+        subscribeToUserBalance(state.userUid);
+      }
       if (d.name) { state.username = String(d.name).slice(0, 16); document.getElementById("usernameInput").value = state.username; }
       updateLobbyUI();
     }
@@ -430,7 +443,13 @@ function subscribeToUserBalance(uid) {
   state.userUnsubscribe = onValue(ref(db, `users/${uid}`), (snap) => {
     if (!snap.exists()) return;
     const u = snap.val() || {};
-    if (typeof u.balance === "number") { state.wallet = Math.max(0, u.balance); updateLobbyUI(); }
+    const rawBal = u.balance ?? u.wallet ?? u.mainBalance;
+    const parsed = Number(rawBal);
+    if (rawBal !== undefined && !Number.isNaN(parsed)) {
+      state.wallet = Math.max(0, parsed);
+      state.walletLoaded = true;
+      updateLobbyUI();
+    }
     if (u.name && !document.getElementById("usernameInput").value.trim()) {
       state.username = String(u.name).slice(0, 16);
       document.getElementById("usernameInput").value = state.username;
@@ -580,16 +599,16 @@ function launchConfetti(durationMs = 10000) {
 function shakeBoardFrame() { const f = document.getElementById("boardFrame"); if (!f) return; f.classList.remove("shakeBoard"); void f.offsetWidth; f.classList.add("shakeBoard"); }
 
 function updateLobbyUI() {
-  const enough = state.wallet >= state.betAmount && state.betAmount >= 10;
+  const enough = !state.walletLoaded || (state.wallet >= state.betAmount && state.betAmount >= 10);
   const econ = calcMatchEconomics(state.betAmount, state.playerCount);
   document.getElementById("walletBadge").textContent = `💰 ব্যালেন্স: ${formatTk(state.wallet)}`;
-  document.getElementById("walletBadge").classList.toggle("low", !enough);
+  document.getElementById("walletBadge").classList.toggle("low", state.walletLoaded && state.wallet < state.betAmount);
   document.getElementById("myUidBadge").textContent = `UID: #${state.userUid}`;
   document.getElementById("prizePoolHint").textContent = `জয়ী পাবেন: ${formatTk(econ.winnerPrize)}`;
   document.getElementById("lobbyFeePercentText").textContent = `${econ.feePct}%`;
   document.getElementById("lobbyFeeAmountText").textContent = formatTk(econ.adminFeeAmount);
   document.getElementById("lobbyWinAmountText").textContent = formatTk(econ.winnerPrize);
-  document.getElementById("walletStatusBar").classList.toggle("insufficient", !enough);
+  document.getElementById("walletStatusBar").classList.toggle("insufficient", state.walletLoaded && state.wallet < state.betAmount);
   document.getElementById("walletDetailText").textContent = enough ? `মাই প্রফিট ব্যালেন্স: ${formatTk(state.wallet)}` : `⚠️ ব্যালেন্স অপর্যাপ্ত: ${formatTk(state.wallet)}`;
   document.getElementById("walletSubText").textContent = `এন্ট্রি: ${formatTk(econ.stake)} • ফি ${econ.feePct}% • জয়ী: ${formatTk(econ.winnerPrize)}`;
   document.getElementById("createRoomBtn").textContent = `➕ নতুন রুম কোড তৈরি করুন (${formatTk(econ.stake)})`;
@@ -601,7 +620,7 @@ async function createMultiplayerRoom(overrideStake = null, overrideCount = null)
   state.username = document.getElementById("usernameInput").value.trim() || state.username || "খেলোয়াড়";
   try { localStorage.setItem(STORAGE_KEYS.NAME, state.username); } catch (_) {}
   const stake = normalizeStake(overrideStake ?? state.betAmount), count = overrideCount ?? state.playerCount;
-  if (state.wallet < stake) { document.getElementById("depositModal").classList.add("show"); return; }
+  if (state.walletLoaded && state.wallet < stake) { document.getElementById("depositModal").classList.add("show"); return; }
   const btn = document.getElementById("createRoomBtn"); btn.disabled = true; btn.textContent = "⏳ রুম তৈরি হচ্ছে...";
   try {
     const res = await apiCall("/api/ludo/create-room", { uid: state.userUid, name: state.username, stake, maxPlayers: count });
